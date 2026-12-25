@@ -1,0 +1,175 @@
+{
+  "context": {
+    "accepted": [
+      "managed_review",
+      "release_review",
+      "security_review"
+    ],
+    "budget": 100,
+    "id": "revised"
+  },
+  "model": {
+    "base_cost": 20,
+    "decisions": [
+      {
+        "cost": 35,
+        "id": "managed_migrate",
+        "requires": [
+          [
+            "db",
+            "legacy"
+          ]
+        ],
+        "support": [
+          [
+            "managed_review",
+            [
+              "managed_review"
+            ]
+          ]
+        ],
+        "writes": [
+          [
+            "db",
+            "modern"
+          ]
+        ]
+      },
+      {
+        "cost": 50,
+        "id": "migrate",
+        "requires": [
+          [
+            "db",
+            "legacy"
+          ]
+        ],
+        "support": [
+          [
+            "independent",
+            [
+              "peer_assessment"
+            ]
+          ],
+          [
+            "original",
+            [
+              "assessment"
+            ]
+          ]
+        ],
+        "writes": [
+          [
+            "db",
+            "modern"
+          ]
+        ]
+      },
+      {
+        "cost": 0,
+        "id": "release",
+        "requires": [
+          [
+            "db",
+            "modern"
+          ],
+          [
+            "security",
+            "strong"
+          ]
+        ],
+        "support": [
+          [
+            "release_review",
+            [
+              "release_review"
+            ]
+          ]
+        ],
+        "writes": [
+          [
+            "release",
+            "ready"
+          ]
+        ]
+      },
+      {
+        "cost": 40,
+        "id": "security",
+        "requires": [
+          [
+            "security",
+            "basic"
+          ]
+        ],
+        "support": [
+          [
+            "security_review",
+            [
+              "security_review"
+            ]
+          ]
+        ],
+        "writes": [
+          [
+            "security",
+            "strong"
+          ]
+        ]
+      }
+    ],
+    "evidence": [
+      "assessment",
+      "managed_review",
+      "peer_assessment",
+      "release_review",
+      "security_review"
+    ],
+    "goal": [
+      [
+        "db",
+        "modern"
+      ],
+      [
+        "release",
+        "ready"
+      ],
+      [
+        "security",
+        "strong"
+      ]
+    ],
+    "initial": [
+      [
+        "db",
+        "legacy"
+      ],
+      [
+        "release",
+        "pending"
+      ],
+      [
+        "security",
+        "basic"
+      ]
+    ],
+    "replacements": [
+      [
+        "migrate",
+        "managed_migrate"
+      ]
+    ]
+  },
+  "source": [
+    [
+      "migrate",
+      "security",
+      "release"
+    ],
+    [
+      "security",
+      "migrate",
+      "release"
+    ]
+  ]
+}

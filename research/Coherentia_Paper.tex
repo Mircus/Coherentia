@@ -1,0 +1,162 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[margin=1.06in,headheight=16pt]{geometry}
+\usepackage{amsmath,amssymb,booktabs,tikz,fancyhdr}
+\definecolor{ink}{HTML}{172943}\definecolor{sea}{HTML}{006F68}
+\pagestyle{fancy}\fancyhf{}\fancyhead[L]{\small\sffamily\color{sea}COHERENTIA \quad / \quad RESEARCH NOTE}
+\fancyhead[R]{\small\sffamily December 2026}
+\fancyfoot[L]{\small\sffamily Mirco A. Mannucci}\fancyfoot[R]{\sffamily\thepage}
+\setlength{\parskip}{6pt}\setlength{\parindent}{0pt}
+\newcommand{\hd}[1]{\par{\Large\sffamily\bfseries\color{sea}#1\par}}
+\newcommand{\sh}[1]{\par{\large\bfseries\color{ink}#1\par}}
+\begin{document}\color{ink}
+{\huge\sffamily\bfseries The Geometry of Coherence\par}
+{\Large When does a decision certificate survive a change of context?\par}
+\textbf{Mirco A. Mannucci, Ph.D.}\hfill HoloMathics, LLC
+
+\sh{Abstract}
+Two decision histories can reach the same outcome while relying on evidence
+that has since been withdrawn. We study when a witness comparing the
+histories can be reused. In a finite calculus with positive
+evidence requirements, terminal goals and an upper cost bound, we prove in
+Lean 4 that enlarging the accepted evidence set and weakly increasing the
+budget preserves both a specified comparison and a specified directed repair.
+We give two synthetic examples where the hypotheses fail. We distinguish
+this sufficient condition from the authority to change a policy and from
+the information needed to evaluate a future revision.
+
+\hd{1. A decision that outlives its reasons}
+A company must migrate a service and complete a security review. In our
+model these two steps can occur in either order before deployment.
+An assessment justifies the migration. A month later the company withdraws
+that assessment and lowers the budget. The two operations still commute.
+Would we accept the original plan?
+
+\begin{center}
+\begin{tikzpicture}[>=stealth,thick]
+\node(a)at(0,0){Start};\node(b)at(4,1.1){Migrated};
+\node(c)at(4,-1.1){Reviewed};\node(d)at(8,0){Both done};
+\node(e)at(11,0){Release ready};
+\draw[->](a)--node[above,sloped]{migrate}(b);
+\draw[->](b)--node[above,sloped]{review}(d);
+\draw[->](a)--node[below,sloped]{review}(c);
+\draw[->](c)--node[below,sloped]{migrate}(d);
+\draw[->,sea](d)--(e);
+\end{tikzpicture}
+\end{center}
+The square suggests a comparison. To check it, we first examine the
+independence of the operations and the observations at the end of each
+route. Then we ask whether the steps still have support and fit the
+current budget. These questions can have different answers.
+
+We represent a history as a list of distinct decision names. Each decision
+has fact preconditions, writes, a nonnegative integer cost and a family
+$S_a$ of alternative evidence sets. Initial facts are trusted. An executable
+history satisfies each precondition at the moment the decision runs.
+Its observation consists of the final fact assignment and accumulated cost.
+
+The order matters. We retain the actual list of swaps as data. An auditor
+can ask which steps changed places even when several sequences lead to the
+same history. Comparing alternative proofs of the comparison itself remains
+an open direction.
+\newpage
+\hd{2. What survives a context change?}
+Fix the model $M$, including its goals, initial state, decision table,
+evidence vocabulary and authorized substitutions. A context $c$ has an
+identifier, an accepted evidence set $E_c$ and a budget $B_c$. A decision
+$a$ is supported if some $W\in S_a$ satisfies $W\subseteq E_c$. Write
+$A_c(p)$ when the history $p$ runs with support at every step, achieves
+the goal and costs at most $B_c$.
+
+Let $T_M(p,q,s)$ mean that the model is valid and the list $s$ of
+adjacent swaps carries $p$ to $q$ with successful execution and equal
+observations along the way. Swapped decisions must have disjoint writes
+and neither may write a fact required by the other. Define
+\[
+ C_M(c,p,q,s)=\operatorname{Valid}_M(c)\land T_M(p,q,s)
+                  \land A_c(p)\land A_c(q).
+\]
+A repair specifies substitutions applied to both histories. It must preserve
+the final facts of each original route and supply a valid comparison
+of the repaired pair. Cost may change. Minimality is a separate question.
+
+\sh{Proposition 1. Transport of a comparison}
+Write $c\preceq d$ if $E_c\subseteq E_d$ and $B_c\le B_d$. For a valid
+destination context $d$,
+\[
+ c\preceq d\quad\text{and}\quad C_M(c,p,q,s)
+ \quad\Longrightarrow\quad C_M(d,p,q,s).
+\]
+\textit{Proof.} Every support witness contained in $E_c$ remains contained
+in $E_d$. Induct on the remaining history, allowing arbitrary starting
+facts and accumulated cost. The empty list returns the same pair.
+For a nonempty list the same decision is found, its fact preconditions
+still hold, and the preceding support argument supplies its evidence.
+Its writes and cost are fixed. Apply the induction hypothesis at the
+updated state. This proves preservation of the exact execution result.
+The goal test therefore still succeeds and the new budget admits the old
+total. Apply this to both histories. Structural replay is independent of
+the context. Destination validity supplies the remaining conjunct.
+\hfill$\square$
+
+\sh{Proposition 2. Transport of a repair}
+Under the same assumptions on $M,c,d$, a valid repair with given source,
+target, substitutions and swaps remains valid using those same data.
+
+\textit{Proof.} Substitution replay and the checks on the original and
+repaired final facts depend only on the model and histories. Apply
+Proposition 1 to the repaired pair. \hfill$\square$
+
+The condition is sufficient. Removing an unused evidence ID may leave the
+witness intact. A rule requiring the absence of an objection falls outside
+the positive-support model. A revised goal requires a separate argument.
+\newpage
+\hd{3. What changes in practice?}
+In the enterprise example an independent assessment can replace the
+withdrawn evidence, yet the cost of 110 still exceeds the new limit of
+100. Substituting a managed migration preserves final facts and lowers
+the cost to 95. In a photovoltaic approval example, revised evidence
+requires technical and financial rechecks. The cost rises from 15 to
+18 within a budget of 25. All costs are synthetic thousands of dollars.
+
+\begin{center}
+\begin{tabular}{lccc}
+\toprule
+Enterprise case & Swap replay & Evidence & Goal and budget\\\midrule
+Original & Pass & Pass & Pass\\
+Revised & Pass & Fail & Fail\\
+Alternate evidence & Pass & Pass & Fail\\
+Managed migration & Pass & Pass & Pass\\\bottomrule
+\end{tabular}
+\end{center}
+Both revisions fall outside the monotone change hypothesis. We checked
+the concrete comparisons and repairs separately in Lean 4.19.0.
+The examples illustrate the model. They provide no empirical estimate
+of performance on real deployments.
+
+\sh{A distinction for agent governance}
+Suppose a committee raises the budget from 100 to 120. Coherentia can
+check what follows if that change is accepted. A governance system such
+as Samanvaya can address who had the mandate to approve the change and
+whether the proposed action is permitted. A favorable transport result
+cannot grant that mandate. The two systems have separate implementations.
+
+A different problem arises if the committee changes the goal. Three
+editors must place exactly two cues in a film. The legal triples are
+$110,101,011$. Each pair of positions can legitimately contain two cues,
+so checking only pairwise projections also admits $111$. Retaining
+sufficient information to reconsider the whole after local decisions
+is the subject of the companion work on bidirectional governance.
+
+\sh{Reproduction and scope}
+The Lean results \texttt{Coherentia.transport} and
+\texttt{Coherentia.repair\_transport} concern explicit witness data.
+The serialized Python certificate binds its inputs to a particular context.
+A changed context calls for fresh validation and a new binding. The
+theorems give a reason to reuse the moves. They establish no equivalence
+between Python and Lean, no truth of external evidence and no general
+higher coherence theorem.
+
+See the proof file \texttt{formal/lean/Coherentia/Transport.lean} and the validation guide.
+The companion manuscripts are M. A. Mannucci, \textit{The Geometry of
+Decisions} and \textit{The Whole That Does Not Yet Exist}, December 2026.
+\end{document}

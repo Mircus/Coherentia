@@ -1,0 +1,836 @@
+{
+  "after_change": {
+    "constitutional": {
+      "detail": [
+        {
+          "admissible": false,
+          "budget": 100,
+          "cost": 110,
+          "missing_goal": [],
+          "overrun": 10
+        },
+        {
+          "admissible": false,
+          "budget": 100,
+          "cost": 110,
+          "missing_goal": [],
+          "overrun": 10
+        }
+      ],
+      "status": "invalid"
+    },
+    "epistemic": {
+      "detail": [
+        [
+          {
+            "available": [],
+            "blocked_by": [],
+            "decision": "migrate",
+            "justified": false,
+            "missing": {
+              "independent": [
+                "peer_assessment"
+              ],
+              "original": [
+                "assessment"
+              ]
+            }
+          },
+          {
+            "available": [
+              "security_review"
+            ],
+            "blocked_by": [],
+            "decision": "security",
+            "justified": true,
+            "missing": {
+              "security_review": []
+            }
+          },
+          {
+            "available": [
+              "release_review"
+            ],
+            "blocked_by": [
+              "migrate"
+            ],
+            "decision": "release",
+            "justified": false,
+            "missing": {
+              "release_review": []
+            }
+          }
+        ],
+        [
+          {
+            "available": [
+              "security_review"
+            ],
+            "blocked_by": [],
+            "decision": "security",
+            "justified": true,
+            "missing": {
+              "security_review": []
+            }
+          },
+          {
+            "available": [],
+            "blocked_by": [],
+            "decision": "migrate",
+            "justified": false,
+            "missing": {
+              "independent": [
+                "peer_assessment"
+              ],
+              "original": [
+                "assessment"
+              ]
+            }
+          },
+          {
+            "available": [
+              "release_review"
+            ],
+            "blocked_by": [
+              "migrate"
+            ],
+            "decision": "release",
+            "justified": false,
+            "missing": {
+              "release_review": []
+            }
+          }
+        ]
+      ],
+      "status": "invalid"
+    },
+    "operational": {
+      "detail": {
+        "certificate": "{\"source\":[\"migrate\",\"security\",\"release\"],\"steps\":[0],\"target\":[\"security\",\"migrate\",\"release\"],\"version\":2}",
+        "semantics": "exact final state and cost, explicit independent-swap replay"
+      },
+      "status": "valid"
+    },
+    "structural": {
+      "detail": {
+        "final_left": {
+          "db": "modern",
+          "release": "ready",
+          "security": "strong"
+        },
+        "final_right": {
+          "db": "modern",
+          "release": "ready",
+          "security": "strong"
+        },
+        "left": [
+          "migrate",
+          "security",
+          "release"
+        ],
+        "right": [
+          "security",
+          "migrate",
+          "release"
+        ]
+      },
+      "status": "valid"
+    }
+  },
+  "alternative_evidence": {
+    "constitutional": {
+      "detail": [
+        {
+          "admissible": false,
+          "budget": 100,
+          "cost": 110,
+          "missing_goal": [],
+          "overrun": 10
+        },
+        {
+          "admissible": false,
+          "budget": 100,
+          "cost": 110,
+          "missing_goal": [],
+          "overrun": 10
+        }
+      ],
+      "status": "invalid"
+    },
+    "epistemic": {
+      "detail": [
+        [
+          {
+            "available": [
+              "independent"
+            ],
+            "blocked_by": [],
+            "decision": "migrate",
+            "justified": true,
+            "missing": {
+              "independent": [],
+              "original": [
+                "assessment"
+              ]
+            }
+          },
+          {
+            "available": [
+              "security_review"
+            ],
+            "blocked_by": [],
+            "decision": "security",
+            "justified": true,
+            "missing": {
+              "security_review": []
+            }
+          },
+          {
+            "available": [
+              "release_review"
+            ],
+            "blocked_by": [],
+            "decision": "release",
+            "justified": true,
+            "missing": {
+              "release_review": []
+            }
+          }
+        ],
+        [
+          {
+            "available": [
+              "security_review"
+            ],
+            "blocked_by": [],
+            "decision": "security",
+            "justified": true,
+            "missing": {
+              "security_review": []
+            }
+          },
+          {
+            "available": [
+              "independent"
+            ],
+            "blocked_by": [],
+            "decision": "migrate",
+            "justified": true,
+            "missing": {
+              "independent": [],
+              "original": [
+                "assessment"
+              ]
+            }
+          },
+          {
+            "available": [
+              "release_review"
+            ],
+            "blocked_by": [],
+            "decision": "release",
+            "justified": true,
+            "missing": {
+              "release_review": []
+            }
+          }
+        ]
+      ],
+      "status": "valid"
+    },
+    "operational": {
+      "detail": {
+        "certificate": "{\"source\":[\"migrate\",\"security\",\"release\"],\"steps\":[0],\"target\":[\"security\",\"migrate\",\"release\"],\"version\":2}",
+        "semantics": "exact final state and cost, explicit independent-swap replay"
+      },
+      "status": "valid"
+    },
+    "structural": {
+      "detail": {
+        "final_left": {
+          "db": "modern",
+          "release": "ready",
+          "security": "strong"
+        },
+        "final_right": {
+          "db": "modern",
+          "release": "ready",
+          "security": "strong"
+        },
+        "left": [
+          "migrate",
+          "security",
+          "release"
+        ],
+        "right": [
+          "security",
+          "migrate",
+          "release"
+        ]
+      },
+      "status": "valid"
+    }
+  },
+  "contexts": [
+    {
+      "accepted": [
+        "assessment",
+        "managed_review",
+        "release_review",
+        "security_review"
+      ],
+      "budget": 120,
+      "id": "original"
+    },
+    {
+      "accepted": [
+        "managed_review",
+        "release_review",
+        "security_review"
+      ],
+      "budget": 100,
+      "id": "revised"
+    },
+    {
+      "accepted": [
+        "managed_review",
+        "peer_assessment",
+        "release_review",
+        "security_review"
+      ],
+      "budget": 100,
+      "id": "independent"
+    }
+  ],
+  "examined": 2,
+  "historical_globular": {
+    "dimension": 2,
+    "final": {
+      "db": "modern",
+      "release": "ready",
+      "security": "strong"
+    },
+    "initial": {
+      "db": "legacy",
+      "release": "pending",
+      "security": "basic"
+    },
+    "source": [
+      "migrate",
+      "security",
+      "release"
+    ],
+    "target": [
+      "security",
+      "migrate",
+      "release"
+    ],
+    "witness": {
+      "source": [
+        "migrate",
+        "security",
+        "release"
+      ],
+      "steps": [
+        0
+      ],
+      "target": [
+        "security",
+        "migrate",
+        "release"
+      ],
+      "version": 2
+    }
+  },
+  "model": {
+    "base_cost": 20,
+    "decisions": [
+      {
+        "cost": 35,
+        "id": "managed_migrate",
+        "requires": [
+          [
+            "db",
+            "legacy"
+          ]
+        ],
+        "support": [
+          [
+            "managed_review",
+            [
+              "managed_review"
+            ]
+          ]
+        ],
+        "writes": [
+          [
+            "db",
+            "modern"
+          ]
+        ]
+      },
+      {
+        "cost": 50,
+        "id": "migrate",
+        "requires": [
+          [
+            "db",
+            "legacy"
+          ]
+        ],
+        "support": [
+          [
+            "independent",
+            [
+              "peer_assessment"
+            ]
+          ],
+          [
+            "original",
+            [
+              "assessment"
+            ]
+          ]
+        ],
+        "writes": [
+          [
+            "db",
+            "modern"
+          ]
+        ]
+      },
+      {
+        "cost": 0,
+        "id": "release",
+        "requires": [
+          [
+            "db",
+            "modern"
+          ],
+          [
+            "security",
+            "strong"
+          ]
+        ],
+        "support": [
+          [
+            "release_review",
+            [
+              "release_review"
+            ]
+          ]
+        ],
+        "writes": [
+          [
+            "release",
+            "ready"
+          ]
+        ]
+      },
+      {
+        "cost": 40,
+        "id": "security",
+        "requires": [
+          [
+            "security",
+            "basic"
+          ]
+        ],
+        "support": [
+          [
+            "security_review",
+            [
+              "security_review"
+            ]
+          ]
+        ],
+        "writes": [
+          [
+            "security",
+            "strong"
+          ]
+        ]
+      }
+    ],
+    "evidence": [
+      "assessment",
+      "managed_review",
+      "peer_assessment",
+      "release_review",
+      "security_review"
+    ],
+    "goal": [
+      [
+        "db",
+        "modern"
+      ],
+      [
+        "release",
+        "ready"
+      ],
+      [
+        "security",
+        "strong"
+      ]
+    ],
+    "initial": [
+      [
+        "db",
+        "legacy"
+      ],
+      [
+        "release",
+        "pending"
+      ],
+      [
+        "security",
+        "basic"
+      ]
+    ],
+    "replacements": [
+      [
+        "migrate",
+        "managed_migrate"
+      ]
+    ]
+  },
+  "original": {
+    "constitutional": {
+      "detail": [
+        {
+          "admissible": true,
+          "budget": 120,
+          "cost": 110,
+          "missing_goal": [],
+          "overrun": 0
+        },
+        {
+          "admissible": true,
+          "budget": 120,
+          "cost": 110,
+          "missing_goal": [],
+          "overrun": 0
+        }
+      ],
+      "status": "valid"
+    },
+    "epistemic": {
+      "detail": [
+        [
+          {
+            "available": [
+              "original"
+            ],
+            "blocked_by": [],
+            "decision": "migrate",
+            "justified": true,
+            "missing": {
+              "independent": [
+                "peer_assessment"
+              ],
+              "original": []
+            }
+          },
+          {
+            "available": [
+              "security_review"
+            ],
+            "blocked_by": [],
+            "decision": "security",
+            "justified": true,
+            "missing": {
+              "security_review": []
+            }
+          },
+          {
+            "available": [
+              "release_review"
+            ],
+            "blocked_by": [],
+            "decision": "release",
+            "justified": true,
+            "missing": {
+              "release_review": []
+            }
+          }
+        ],
+        [
+          {
+            "available": [
+              "security_review"
+            ],
+            "blocked_by": [],
+            "decision": "security",
+            "justified": true,
+            "missing": {
+              "security_review": []
+            }
+          },
+          {
+            "available": [
+              "original"
+            ],
+            "blocked_by": [],
+            "decision": "migrate",
+            "justified": true,
+            "missing": {
+              "independent": [
+                "peer_assessment"
+              ],
+              "original": []
+            }
+          },
+          {
+            "available": [
+              "release_review"
+            ],
+            "blocked_by": [],
+            "decision": "release",
+            "justified": true,
+            "missing": {
+              "release_review": []
+            }
+          }
+        ]
+      ],
+      "status": "valid"
+    },
+    "operational": {
+      "detail": {
+        "certificate": "{\"source\":[\"migrate\",\"security\",\"release\"],\"steps\":[0],\"target\":[\"security\",\"migrate\",\"release\"],\"version\":2}",
+        "semantics": "exact final state and cost, explicit independent-swap replay"
+      },
+      "status": "valid"
+    },
+    "structural": {
+      "detail": {
+        "final_left": {
+          "db": "modern",
+          "release": "ready",
+          "security": "strong"
+        },
+        "final_right": {
+          "db": "modern",
+          "release": "ready",
+          "security": "strong"
+        },
+        "left": [
+          "migrate",
+          "security",
+          "release"
+        ],
+        "right": [
+          "security",
+          "migrate",
+          "release"
+        ]
+      },
+      "status": "valid"
+    }
+  },
+  "repair_certificate": {
+    "context_digest": "4c34db7d2927424915a447a0cf0dcf32b62399798582f9273b573c1995475980",
+    "model_digest": "03918c65421c372f368ea9f80b3a64a3083e28ac9526848f5a2df9df090bda77",
+    "moves": [
+      [
+        "migrate",
+        "managed_migrate"
+      ]
+    ],
+    "operational_certificate": "{\"source\":[\"managed_migrate\",\"security\",\"release\"],\"steps\":[0],\"target\":[\"security\",\"managed_migrate\",\"release\"],\"version\":2}",
+    "source": [
+      [
+        "migrate",
+        "security",
+        "release"
+      ],
+      [
+        "security",
+        "migrate",
+        "release"
+      ]
+    ],
+    "target": [
+      [
+        "managed_migrate",
+        "security",
+        "release"
+      ],
+      [
+        "security",
+        "managed_migrate",
+        "release"
+      ]
+    ],
+    "version": 2
+  },
+  "repaired": {
+    "constitutional": {
+      "detail": [
+        {
+          "admissible": true,
+          "budget": 100,
+          "cost": 95,
+          "missing_goal": [],
+          "overrun": 0
+        },
+        {
+          "admissible": true,
+          "budget": 100,
+          "cost": 95,
+          "missing_goal": [],
+          "overrun": 0
+        }
+      ],
+      "status": "valid"
+    },
+    "epistemic": {
+      "detail": [
+        [
+          {
+            "available": [
+              "managed_review"
+            ],
+            "blocked_by": [],
+            "decision": "managed_migrate",
+            "justified": true,
+            "missing": {
+              "managed_review": []
+            }
+          },
+          {
+            "available": [
+              "security_review"
+            ],
+            "blocked_by": [],
+            "decision": "security",
+            "justified": true,
+            "missing": {
+              "security_review": []
+            }
+          },
+          {
+            "available": [
+              "release_review"
+            ],
+            "blocked_by": [],
+            "decision": "release",
+            "justified": true,
+            "missing": {
+              "release_review": []
+            }
+          }
+        ],
+        [
+          {
+            "available": [
+              "security_review"
+            ],
+            "blocked_by": [],
+            "decision": "security",
+            "justified": true,
+            "missing": {
+              "security_review": []
+            }
+          },
+          {
+            "available": [
+              "managed_review"
+            ],
+            "blocked_by": [],
+            "decision": "managed_migrate",
+            "justified": true,
+            "missing": {
+              "managed_review": []
+            }
+          },
+          {
+            "available": [
+              "release_review"
+            ],
+            "blocked_by": [],
+            "decision": "release",
+            "justified": true,
+            "missing": {
+              "release_review": []
+            }
+          }
+        ]
+      ],
+      "status": "valid"
+    },
+    "operational": {
+      "detail": {
+        "certificate": "{\"source\":[\"managed_migrate\",\"security\",\"release\"],\"steps\":[0],\"target\":[\"security\",\"managed_migrate\",\"release\"],\"version\":2}",
+        "semantics": "exact final state and cost, explicit independent-swap replay"
+      },
+      "status": "valid"
+    },
+    "structural": {
+      "detail": {
+        "final_left": {
+          "db": "modern",
+          "release": "ready",
+          "security": "strong"
+        },
+        "final_right": {
+          "db": "modern",
+          "release": "ready",
+          "security": "strong"
+        },
+        "left": [
+          "managed_migrate",
+          "security",
+          "release"
+        ],
+        "right": [
+          "security",
+          "managed_migrate",
+          "release"
+        ]
+      },
+      "status": "valid"
+    }
+  },
+  "repaired_globular": {
+    "dimension": 2,
+    "final": {
+      "db": "modern",
+      "release": "ready",
+      "security": "strong"
+    },
+    "initial": {
+      "db": "legacy",
+      "release": "pending",
+      "security": "basic"
+    },
+    "source": [
+      "managed_migrate",
+      "security",
+      "release"
+    ],
+    "target": [
+      "security",
+      "managed_migrate",
+      "release"
+    ],
+    "witness": {
+      "source": [
+        "managed_migrate",
+        "security",
+        "release"
+      ],
+      "steps": [
+        0
+      ],
+      "target": [
+        "security",
+        "managed_migrate",
+        "release"
+      ],
+      "version": 2
+    }
+  },
+  "replay": "valid",
+  "verification_backend": "python-replay"
+}

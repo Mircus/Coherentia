@@ -1,0 +1,353 @@
+\documentclass[11pt]{article}
+\usepackage[a4paper,margin=25mm,headheight=15pt]{geometry}
+\usepackage{amsmath,amssymb,booktabs,fancyhdr,tikz}
+\definecolor{sea}{HTML}{006962}
+\definecolor{ink}{HTML}{162D45}
+\definecolor{pale}{HTML}{E9F4F2}
+\definecolor{rust}{HTML}{A23D20}
+\usepackage[colorlinks=true,urlcolor=sea,linkcolor=sea,citecolor=sea]{hyperref}
+\hypersetup{pdftitle={The Whole That Does Not Yet Exist: Bidirectional Governance for Coherence in Multi-Agent Systems},pdfauthor={Mirco A. Mannucci},pdfsubject={Bidirectional governance for coherence},pdfkeywords={multi-agent systems, governance, coherence, residual languages, creative AI}}
+\pagestyle{fancy}\fancyhf{}
+\lhead{}
+\rhead{\small\sffamily\color{ink}M. A. Mannucci}
+\lfoot{\footnotesize\sffamily Bidirectional governance for coherence}
+\rfoot{\small\sffamily December 2026 \quad / \quad \thepage}
+\setlength{\parindent}{0pt}\setlength{\parskip}{5pt}
+\setlength{\emergencystretch}{2em}\raggedbottom
+\newcommand{\topic}[2]{\clearpage{\color{sea}\sffamily\small\bfseries #1\par}\vspace{4pt}{\color{ink}\sffamily\LARGE\bfseries #2\par}\vspace{6pt}}
+\newcommand{\sub}[1]{\par\smallskip{\color{sea}\sffamily\large\bfseries #1\par}}
+\newcommand{\note}[1]{\par\smallskip\begingroup\setlength{\fboxsep}{9pt}\colorbox{pale}{\parbox{\dimexpr\linewidth-18pt}{\color{ink}#1}}\par\endgroup}
+\newcommand{\lab}[1]{\textbf{\color{rust}#1}}
+\newcommand{\R}{\mathcal R}
+\begin{document}
+{\color{sea}\sffamily\bfseries 22 DECEMBER 2026\par}
+\vspace{7pt}
+{\color{ink}\sffamily\fontsize{24.88}{30}\selectfont\bfseries The Whole That Does Not Yet Exist\par}
+{\large\sffamily\color{sea}Bidirectional governance for coherence in multi-agent systems\par}
+\medskip
+\textbf{Mirco A. Mannucci, Ph.D.}\hfill\href{mailto:mirco@holomathics.com}{\texttt{mirco@holomathics.com}}\\[3pt]
+{\small HoloMathics, LLC \enspace $\cdot$ \enspace Centreville, Virginia, United States\par}
+\medskip
+
+A director asks for a mystery in which the audience hears a melody twice before discovering who wrote it. The composer delivers two impeccable cues. The editor uses both. A third occurrence survives in a radio playing behind the dialogue. Which agent was responsible for the number three?
+
+\sub{Abstract}
+We study projects in which agents construct parts of an object while an authorized principal may revise the criteria for accepting the whole. An assembly can satisfy every interface agreement and violate its brief. Conversely, decomposing a brief into locally permissible choices can erase the correlations needed to realize it. We formulate a bidirectional protocol. Contributions and evidence travel upward. Conditional permissions, unresolved obligations and requests for repair travel downward. A separate decision governs changes to the brief itself.
+
+We characterize the information a handoff must retain for exact decisions under a specified family of revisions. For a film with $k$ independently editable cues, a fixed counting rule requires $k+1$ distinguishable summary states at a particular cut. Permitting a later query about any named cue can require $2^k$ states, even when only one query will ever be asked. A shared-budget example isolates a different failure caused by concurrent commitments. We derive memory bounds for archive access before and after a query, then propose film trials separating rule satisfaction, delivered evidence and human judgment.
+
+\note{\textbf{Working hypothesis.} The revisions an organization promises to support should influence the information its agents preserve before anyone requests a revision.}
+\sub{Scope and status}
+The motivation includes one first-person engineering observation from AIM. The film and procurement cases are constructed examples. The mathematical results are elementary deductions from explicit assumptions. We report an exhaustive finite check and propose a separate film trial. No user study, deployment benchmark or claim of priority is implied.
+
+\textit{Keywords:} distributed synthesis, residual languages, governance, creative AI, constraint propagation, revision, partial observation.
+
+\topic{01 \quad / \quad THE PROBLEM}{A brief, a cut and a delivered film}
+During development of AIM, an augmented imagination platform, we encountered a rendering path that assembled clips without receiving the complete approved creative plan. Music, titles and other instructions could exist in the project while remaining absent from the film. This observation comes from the author's project experience. It is a motivating incident, with no estimate of frequency or independent audit attached.
+
+Three objects had been treated as interchangeable: the approved plan $P$, the sequence of actions recorded by the system $h$, and the delivered artifact $y$. Let $T$ denote a renderer, $e$ its environment and $M$ a measurement procedure. Then
+\[
+             y=T(h,e),\qquad z=M(y).
+\]
+A test that reads $P$ back from storage can establish that the plan survived a save. It says little about $z$. Two renderers can receive identical histories while one drops the soundtrack. Any checker restricted to the history gives the same verdict for both. This is an elementary indistinguishability argument with an expensive engineering consequence.
+
+\sub{A constructed case: the violinist}
+A daughter inherits her mother's violin. In the final scene she discovers that the supposedly anonymous tune she has played since childhood was composed by her mother. The director wants two audible occurrences before the discovery. The first should sound incidental. The second should make the audience uneasy. The ending should make both intelligible in retrospect.
+
+We separate three kinds of obligation.
+
+\begin{center}\small
+\begin{tabular}{@{}p{26mm}p{58mm}p{62mm}@{}}
+\toprule
+\textbf{Object} & \textbf{Question} & \textbf{Admissible evidence}\\\midrule
+Plan & Are two cues scheduled before the reveal? & Versioned timeline and cue identifiers.\\[5pt]
+Delivered film & Are exactly two occurrences audible in the mix? & Located intervals in the exported sound, with review of ambiguous matches.\\[5pt]
+Audience & Did the second cue create unease without giving away the ending? & Blinded viewing and timed responses from human observers.\\
+\bottomrule
+\end{tabular}
+\end{center}
+An occurrence means one distinct audible rendition under a declared annotation convention. A sustained note crossing an edit counts once. A reprise after a pause can count twice. A protocol must settle such boundary cases before it advertises an exact count.
+
+\note{\textbf{Operational consequence.} A signed plan can coexist with a failed export and an unmeasured audience response. The system should report all three facts separately.}
+
+\topic{02 \quad / \quad LOCALITY}{What disappears when a brief is distributed?}
+Let $I$ index component decisions, $\Omega=\prod_{i\in I}X_i$ and $G\subseteq\Omega$ be the admissible wholes. A family $\mathcal U$ of subsets of $I$ specifies what the agents can see. For a local relation $L_U$ on each scope $U$, define
+\[
+ D(G)_U=\pi_U(G),\qquad
+ J(L)=\{x\in\Omega:\ \pi_U(x)\in L_U\text{ for every }U\}.
+\]
+Under inclusion, $D(G)\subseteq L$ componentwise exactly when $G\subseteq J(L)$. Thus $D\dashv J$. The closure $JD$ captures what survives distribution through these particular views. Lossless reconstruction means $JD(G)=G$ \cite{abr}.
+
+\sub{The film in three decisions}
+Let $x_1,x_2,x_3$ indicate whether a melody occurs in a street scene, a radio interlude and a rehearsal. Assume these are the only possible occurrences. The brief specifies exactly two:
+\[
+                G=\{110,101,011\}.
+\]
+Every pairwise projection equals $\{11,10,01\}$. Joining all three projections also accepts $111$. Each pair of editors can exhibit a legal completion of its work. Their witnesses disagree about which editor must remove a cue.
+
+\begin{center}
+\begin{tikzpicture}[every node/.style={font=\small\sffamily}]
+\foreach \x/\t/\w in {0/12/110,5/13/101,10/23/011}{
+\node[fill=pale,minimum width=4.2cm,minimum height=1.05cm,align=center] at (\x,0) {View \t\ sees 11\\Witness \w};
+\draw[->,thick,sea] (\x,-.56)--({2.75+.45*\x},-1.42);}
+\node[fill=ink,text=white,minimum width=7.7cm,minimum height=.85cm] at (5,-1.9) {Joint cut 111 \quad / \quad one cue too many};
+\end{tikzpicture}
+
+{\small\textit{Figure 1. Three true existential claims with no common witness for the proposed cut.}}
+\end{center}
+\sub{Where sheaves enter}
+Restriction already runs from the whole to its parts. For the sheaf of assignments on a discrete set, matching sections glue uniquely. The example glues perfectly. The subpresheaf of assignments extendable to $G$ fails gluing on this cover. A fully specified global assignment lies in that subpresheaf precisely when it belongs to $G$.
+
+The design problem is to choose a cover and enrich the local data so that admissibility can be checked faithfully. A running count is one possible enrichment. Another is a central allocator issuing two single-use cue reservations and requiring both to be used. These choices have different consequences for parallel work and later revision.
+
+\topic{03 \quad / \quad GOVERNANCE}{What flows in each direction?}
+Let $h$ denote a finite history of recorded actions, $v$ a version of the brief and $L_v$ the set of complete histories satisfying its formal requirements. Define the residual language and extendable actions
+\[
+ \R_v(h)=\{w:hw\in L_v\},\qquad P_v(h)=\{a:\R_v(ha)\ne\varnothing\}.
+\]
+The authority policy supplies a separate set $B_v(i,h)$ of actions available to actor $i$. We require $a\in B_v(i,h)\cap P_v(h)$. Even so, a completion might require a future action nobody can perform. In deployment one must restrict continuations to executable authorized traces or solve a strategy problem under partial observation \cite{rw,li}.
+
+\begin{center}
+\begin{tikzpicture}[every node/.style={font=\small\sffamily},>=stealth]
+\node[fill=ink,text=white,minimum width=11cm,minimum height=.82cm] at (0,0) {Director \quad / \quad brief, version and revision authority};
+\node[fill=pale,minimum width=11cm,minimum height=.82cm] at (0,-2.05) {Coordinator \quad / \quad joint constraints and committed history};
+\node[fill=ink,text=white,minimum width=11cm,minimum height=.82cm] at (0,-4.1) {Composer, editor and renderer \quad / \quad proposed work};
+\foreach \y/\d/\u in {0/approved rule/conflict or revision request,-2.05/conditional obligations/edits and evidence}{
+\draw[->,thick,sea] (-5.2,\y-.43)--node[right]{\d}(-5.2,\y-1.6);
+\draw[->,thick,rust] (5.2,\y-1.6)--node[left]{\u}(5.2,\y-.43);}
+\end{tikzpicture}
+
+{\small\textit{Figure 2. A request travels upward. Only an authorized decision changes the rule.}}
+\end{center}
+\sub{A commit protocol}
+\textbf{1. Propose.} Record the actor, proposed action, base history and brief version. Distinguish a suggested edit from an irreversible external action.
+
+\textbf{2. Check.} Verify authority and joint feasibility. Return a witness, a demonstrated conflict or an explicit unknown. A search timeout does not prove impossibility.
+
+\textbf{3. Commit.} Atomically compare base identifiers and append the action. On mismatch, evaluate again. Recompute residual obligations and invalidate checks that depend on changed material.
+
+\textbf{4. Inspect.} Measure the delivered object. A discrepancy triggers repair or a request for revision. Record proposer, approver, reason, scope and affected decisions. Retain the verdict under the prior brief.
+
+\lab{Invariant.} With a fixed brief, initially nonempty residual, serialized commits and exact checks, every committed prefix has a completion. This follows by induction from $P_v$. On revision to $v'$, recheck $\R_{v'}(h)$. If empty, reopen an authorized earlier cut or report conflict. The invariant implies neither termination nor artistic quality.
+
+\topic{04 \quad / \quad INFORMATION}{What must survive a change of brief?}
+At a fixed handoff let $H$ be the finite set of possible pasts. A receiver obtains a deterministic summary $s(h)$ before learning which question it will be asked. Let $Q$ be a common set of supported queries and $F(h,q)$ the exact answer required. The receiver has no further access to the past.
+\[
+ h\equiv_Q h' \quad\Longleftrightarrow\quad
+        F(h,q)=F(h',q)\quad\text{for every }q\in Q .
+\]
+\lab{Proposition 1 (exact handoff).}
+The smallest summary alphabet permitting a decoder $d$ with $d(s(h),q)=F(h,q)$ for all $h,q$ has cardinality $|H/{\equiv_Q}|$. The minimum fixed-width capacity is its base-two logarithm rounded up.
+
+\textit{Proof.} If a summary identifies two pasts with different answers to a common query, the decoder receives identical inputs and must fail on one. Conversely, send the equivalence class and evaluate the query on any representative. The definition makes the answer independent of the representative. \hfill$\square$
+
+\sub{From continuations to revisions}
+Take $q=(v,w)$ and $F(h,q)=1$ exactly when $hw\in L_v$. For one version this is the familiar residual-language equivalence of Myhill and Nerode \cite{ner}. For a family $V$ of supported versions preserve the signature
+\[
+                    \sigma_V(h)=(\R_v(h))_{v\in V}.
+\]
+Adding versions refines the partition. A previously safe compression can become inadequate before the new brief is ever adopted. At a single cut this statement concerns message size. A reusable state machine also needs an update rule that respects the equivalence at successive cuts.
+
+\sub{When only some questions can arise}
+Suppose only queries in $Q(h)$ can arise after $h$, and the receiver learns the query. Join two histories by an edge when a common available query demands different answers. Every exact summary colors this graph properly. Conversely, a color and the received query determine a unique answer among compatible histories. The minimum number of messages is the chromatic number. This adapts the classical zero-error coloring argument with side information \cite{wit}.
+
+\note{\textbf{Authority matters.} If the receiver must decide whether the query itself is authorized, include a denial as an answer. Silently deleting those queries changes the problem and can underestimate the required memory.}
+
+\topic{05 \quad / \quad SELECTIVE REVISION}{The cost of remembering which cue}
+At the cut, $k$ named opportunities have passed. Write $x\in\{0,1\}^k$ for the choices and $c(x)=\sum_i x_i$. An additional $k$ opportunities remain. The original brief requires exactly $k$ occurrences across both halves. Assume all first-half vectors are possible. A future continuation $y$ is accepted when
+\[
+                       c(x)+c(y)=k .
+\]
+\lab{Proposition 2.}
+Under this rule, exactly $k+1$ summary states suffice and are necessary. Suppose the director may also require that a particular past cue $j$ was used, where $j$ is selected after the handoff from a fixed set $S$ of size $r$. The exact minimum becomes
+\[
+                  N(k,r)=2^r(k-r+1).
+\]
+
+\textit{Proof.} Distinct totals are separated by a continuation with exactly $k-c(x)$ occurrences under the original brief. For equal totals and a difference at $j\in S$, use that same continuation with the additional requirement $x_j=1$. The answers differ. It therefore suffices and is necessary to distinguish the selected vector $x|_S$ and the count outside $S$. All $2^r$ vectors and all $k-r+1$ outside counts occur independently. \hfill$\square$
+
+\begin{center}\small
+\begin{tabular}{@{}lrrr@{}}
+\toprule
+\textbf{Supported revisions for $k=12$} & \textbf{$r$} & \textbf{States} & \textbf{Bits}\\\midrule
+Total only & 0 & 13 & 4\\
+Three named cues & 3 & 80 & 7\\
+Six named cues & 6 & 448 & 9\\
+Any one of twelve cues & 12 & 4,096 & 12\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\sub{What the separation means in the editing room}
+Take $k=2$. The histories $10$ and $01$ each require one further occurrence. A count-only handoff merges them. If the director asks to preserve the street performance in slot one, continuation $10$ succeeds after the first history and fails after the second. One version may require reopening the edit. A later cue cannot retroactively put a street musician in an earlier scene.
+
+This is a query about past content. If reopening is allowed, the response can instead specify the need for repair and its cost. A different response alphabet can induce a different lower bound.
+
+\note{\textbf{Boundary of the result.} A replayable timeline changes the decoder's information. It may transmit a count and retrieve the named bit on demand. The price moves to storage, retrieval rights, latency and evidence quality. The bound concerns a self-contained handoff.}
+
+\topic{06 \quad / \quad CONCURRENCY AND REPAIR}{Two promises against the same remainder}
+A producer authorizes a project ceiling of 50 units. Forty have been committed. The sound and lighting agents each hold local authority to spend eight. Both read a remainder of ten. Each proposed commitment leaves a nonnegative balance if applied alone. Together they exceed the ceiling by six.
+
+For a committed cost $c$, ceiling $b$ and proposed increments $a_i\geq 0$,
+\[
+      (\forall i,\ c+a_i\leq b)\quad\not\Rightarrow\quad
+                        c+\sum_i a_i\leq b.
+\]
+This is a failure of closure under merging independent updates. It connects directly to invariant confluence \cite{bailis}. Perfect recall of the project history cannot prevent two actors from relying concurrently on the same unreserved capacity.
+
+\sub{Two policies with different costs}
+A serialized check accepts the first eight and rejects the second, leaving two. Alternatively, allocate disjoint allowances $b_i$ with $\sum_i b_i\leq b-c$. If each agent enforces $a_i\leq b_i$ and cannot duplicate an allowance, summation proves safety without a shared read for every purchase. A five--five split blocks both requests, although either could have succeeded alone. Reallocation restores flexibility at a coordination cost.
+
+\sub{Returning to the film}
+Suppose a reviewer finds a third melody in the radio track. Each proposed removal restores the count, but the effects differ. The hours below are illustrative.
+\begin{center}\small
+\begin{tabular}{@{}lrlp{58mm}@{}}
+\toprule
+\textbf{Action} & \textbf{Hours} & \textbf{Count} & \textbf{Further obligation}\\\midrule
+Mute radio & 1 & 2 & Restore period ambience.\\
+Cut rehearsal & 2 & 2 & Recheck the daughter's motivation.\\
+Replace street cue & 3 & 2 & Requires director approval.\\
+Keep all three & 0 & 3 & Fails the current brief.\\
+\bottomrule
+\end{tabular}
+\end{center}
+Minimizing hours alone selects the inadmissible option. First restrict to authorized repairs preserving hard constraints. Then compare cost and creative consequences. If the street performance is mandatory, replacement cannot pass without a change of brief even if the director approves the edit as an operation.
+
+\lab{Failure of the model.} The radio occurrence may never have appeared in the planned vector. In that case the original observation map omitted a source of sound. Fixing the arithmetic or adding memory leaves the omission intact. Inspect the actual mix, extend the event inventory and recompute the verdict.
+
+\topic{07 \quad / \quad EVALUATION}{Finite checks and a proposed film trial}
+\sub{Executed benchmark}
+For $1\leq k\leq 12$ we enumerated every first-half vector and each prefix set $S=\{1,\ldots,r\}$ for $0\le r\le k$. Permutation symmetry covers the other choices of $S$. A continuation need only be represented by its total $t\in\{0,\ldots,k\}$. Its identity is immaterial to these rules. We built each history's answer row for the basic query and every single named query, at every $t$, then counted distinct rows independently of the formula.
+
+Across 90 parameter settings and 98,304 history--setting pairs, all counts agreed with Proposition 2. A count-only summary had conflicting answers exactly in the tested cases with $k>1$ and $r>0$. The script also verifies the extra tuple in Figure 1 and the budget arithmetic. From the ancillary directory run \texttt{python3 verify\_governance.py} with no external dependencies. These checks concern binary models. They provide no estimate of detection accuracy on sound recordings.
+
+\sub{Proposed end-to-end trial}
+Prepare twelve short edits from rights-cleared material, varying duration and musical tempo. For each, produce a clean reference plus three controlled variants: omit a planned cue, introduce a background reprise, or move the reveal across a cue. Preserve a reference annotation of the actual export. Keep the perturbation register hidden from reviewers. Split by underlying edit when tuning any detector.
+
+Compare four conditions on the same exports: plan checks alone, inspection of the delivered mix with a count summary, inspection with named cue evidence, and inspection with authorized replay. After handoff issue a previously concealed named-cue query. Include both matching and conflicting histories. Record the artifact identifier, brief version and every abstention.
+
+\textbf{Primary endpoints.} Report false approvals among known violations, false refusals among valid exports, abstention rate, exact revision answers, bytes retained and replay latency. Report paired differences by source edit. Forty-eight related exports represent twelve clusters.
+
+\textbf{Human endpoint.} Randomize viewers to one version of a story to avoid revealing the ending by repetition. Ask when they inferred the composer's identity and why. Predefine the answer rubric. The dramatic claim remains open if cue compliance improves while timing of recognition does not.
+
+\note{\textbf{Decision criterion.} If replay matches retained evidence at lower total cost within the required response time, prefer replay. If unreliable matching causes false approvals, change the measurement procedure before expanding the governance layer.}
+
+\topic{08 \quad / \quad REPLAY}{When does the editor get to ask?}
+Suppose the director will ask about one of twelve cue positions. The editor can reopen a single record. Does it matter whether the archive closes a minute before the director calls or a minute afterwards?
+
+Consider a variant of Proposition 2. The archive stores the exact binary vector $x$. The handoff is a fixed-width message computed from $x$ alone. A query names any index $j$ and requires the pair $(c(x),x_j)$. Returning the total lets the editor assess every future count. Each archive read reveals one addressed bit. The decoder is deterministic, may keep the replies, and has no other information about $x$.
+
+\sub{Two access policies}
+\lab{Proposition 3 (before the question).} If at most $m$ records can be read before $j$ arrives and none afterwards, the minimum message length is $k-m$ bits for $0\le m\le k$. The decoder may choose addresses adaptively.
+
+\textit{Proof.} For a fixed message, reads form a binary decision tree of depth at most $m$. A leaf shared by two distinct vectors would leave the decoder unable to answer at an index where they differ. A $b$-bit message and the trees together therefore distinguish at most $2^b2^m$ vectors. Hence $b+m\ge k$. Transmit the last $k-m$ bits and read the first $m$ to attain equality. \hfill$\square$
+
+\lab{After the question.} With a single read after $j$ arrives, transmit the total using $\lceil\log_2(k+1)\rceil$ bits and look up $x_j$. This is an upper bound. If the read must be of the named record, the exact minimum is $\lceil\log_2 k\rceil$ bits. Fixing $j$ and $x_j=0$ leaves $k$ possible totals. Conversely, transmit $c(x)\bmod k$. The only ambiguity is between zero and $k$, resolved by any named bit.
+
+\begin{center}
+\begin{tikzpicture}[x=.84cm,y=.55cm,every node/.style={font=\small\sffamily}]
+\foreach \y/\n/\t/\c in {3/12/No replay/ink,2/11/One early read/ink,1/4/One named read/sea,0/1/Eleven early reads/sea}{
+\node[anchor=east] at (0,\y){\t};
+\fill[\c] (0,\y-.27) rectangle (\n,\y+.27);
+\node[anchor=west] at (\n,\y){\n};}
+\end{tikzpicture}
+
+{\small\textit{Figure 3. Minimum message bits for twelve positions. Archive storage is excluded.}}
+\end{center}
+\textbf{A case where the distinction saves a bit.} For $k=8$, a literal total requires four bits to represent nine values. Three bits suffice with the named read. A message of zero and an absent named cue imply a total of zero. The same message with a present cue implies eight. For any other message, the message itself is the total. The saving depends on guaranteed access to a record from the same version.
+
+The benchmark checks the fixed-prefix construction in 90 settings. The adaptive lower bound rests on the proof. In a studio the named record may be embargoed, out of date or too slow to retrieve. The next experiment should vary those conditions independently. A missing reply must be distinguishable from a recorded absence.
+
+\topic{09 \quad / \quad REVISION}{The same soundtrack, a different verdict}
+The director moves a shot of the mother's handwritten score from second 60 to second 32. The sound engineer leaves the mix untouched. A reasonable engineer might reuse the audio review. A reasonable director might insist on watching the film again. Both are right about different claims.
+
+Let $s_i$ be the onset of a confirmed occurrence, measured on the exported timeline. For this example an occurrence counts if it begins strictly before the reveal at $t$. The rule is $N(t)=2$, where $N(t)=\sum_i\mathbf{1}[s_i<t]$.
+
+\begin{center}
+\begin{tikzpicture}[x=.153cm,y=1cm,every node/.style={font=\small\sffamily}]
+\foreach \y/\t/\labeltext/\n in {2/60/Original/2,0/32/Recut/1}{
+\fill[pale] (0,\y-.34) rectangle (\t,\y+.34);
+\draw[ink] (0,\y)--(80,\y);
+\node[anchor=east] at (-1,\y){\labeltext};
+\foreach \s in {12,38,67}{
+\fill[ink] (\s,\y) circle (2.8pt);
+\node at (\s,\y-.57){\s};}
+\draw[rust,very thick] (\t,\y-.36)--(\t,\y+.4);
+\node[rust] at (\t,\y+.65){Reveal at \t\,s};
+\node[anchor=west,sea] at (80,\y){$N=\n$};}
+\end{tikzpicture}
+
+{\small\textit{Figure 4. Dots mark the same three onsets in seconds. Shading marks the interval governed by the rule. The second occurrence changes status without moving.}}
+\end{center}
+
+\sub{Which checks survive?}
+For an earlier reveal $a$ and a later one $b$, the affected evidence is localized:
+\[
+                 N(b)-N(a)=\#\{i:a\le s_i<b\}.
+\]
+Subtracting the two indicators proves the identity, including the boundary cases. The script checks all 3,321 ordered pairs $0\le a\le b\le80$ on the integer grid. The onset at 38 explains the entire change. If the rule concerns completed phrases, the same calculation must use end times with a declared convention for equality.
+
+\textbf{Reuse criterion.} A check may be reused when its rule, input values and measurement procedure are unchanged and the recorded dependencies are complete. Here the onset list can survive if audio samples and their time alignment are verified unchanged. The old count depends on $t$. A spectator's recognition of the melody may depend on the new image even before the explicit reveal.
+
+\textbf{Uncertain onsets.} If onset $i$ lies in $[\ell_i,u_i]$, a conservative count ranges from $\#\{i:u_i<t\}$ to $\#\{i:\ell_i<t\}$. Approve the count if both bounds equal two. Reject it if the interval excludes two. Otherwise request review. The bounds assume a fixed list of occurrences and cannot detect an omitted radio track.
+
+\textbf{Test.} Compare incremental review against a fresh review for each recut. Include an audio offset and a changed background mix as negative controls. Record stale approvals separately from unnecessary rechecks. An undisclosed dependency can defeat both methods, so compare each with independent annotations.
+
+\topic{10 \quad / \quad RESEARCH PROGRAMME}{When the third occurrence improves the film}
+Suppose the director listens to the supposedly accidental radio reprise. It is the first time the tune seems to belong to the world of the mother. Removing it restores the count but weakens the ending. A useful governance system must let an editor make that argument without silently changing the terms under which the edit will be judged.
+
+\sub{An experiment in authorized exceptions}
+Freeze the original rule $v_0$ and produce two matched cuts. In $A$ the radio carries period ambience. In $B$ it carries the melody at a comparable level. Keep the other cues, picture and reveal fixed. The editor submits a proposed exception $v_1$ admitting a third occurrence only in the identified radio interval of this cut. Retain the original two required cues. The director records a decision and prediction before audience results are available.
+
+\begin{center}\small
+\begin{tabular}{@{}p{57mm}p{39mm}p{46mm}@{}}
+\toprule
+\textbf{Candidate} & \textbf{Original $v_0$} & \textbf{Proposed $v_1$}\\\midrule
+$A$ with two cues & Pass & Pass\\
+$B$ with radio reprise & Fail & Pass\\
+Third cue in another scene & Fail & Fail\\
+Radio replaces a required cue & Pass on count alone & Fail\\
+\bottomrule
+\end{tabular}
+\end{center}
+The last row exposes a subtlety. Adding a location requirement while granting an exception can exclude a cut that previously satisfied the count. If the intended policy is a pure relaxation, define the new acceptance set as $G_0\cup\{B\}$ for a fixed artifact $B$. If the director means to protect the two original placements as well, record the additional restriction explicitly. In the table $v_1$ has this second meaning.
+
+\sub{Evidence that could change the decision}
+Assign each viewer to one cut. Ask for a time-stamped identification of the composer and a short explanation after the ending. Blind the explanation scorers to the edit. Estimate two differences between arms: early correct identification and correct attribution after the reveal. A rise in both would put dramatic surprise and eventual comprehension in tension. Predeclare how much early disclosure is tolerable before choosing a preferred cut. Treat the first run as a pilot for estimating uncertainty.
+
+\textbf{A second test concerns governance itself.} If approved, give a new editor the exception and a different scene. Can the editor discover that the permission is local? Record unauthorized reuse and mistaken refusals on the original cut. This tests whether the director's decision actually reaches the next contributor, even if audiences prefer $B$.
+
+\topic{11 \quad / \quad INTERPRETATION}{Where higher coherence could matter}
+\setlength{\parskip}{3pt}\setlength{\abovedisplayskip}{4pt}\setlength{\belowdisplayskip}{4pt}
+The quotient in Proposition 1 deliberately forgets how an answer was obtained. Suppose two repairs remove the radio melody: replacing the recording or filtering the original track. They may give identical answers to every counting query. A later audit of recording rights can distinguish them. Enlarging the query family already accounts for that difference at the level of sets.
+
+A higher-dimensional question arises when the system must preserve the \emph{comparisons themselves}. Let $E(h)$ and $E(h')$ denote spaces of evidence for two edits. Two chains of approved transformations may produce maps $f,g:E(h)\to E(h')$. If downstream use requires their agreement up to a specified homotopy, the system owes a witness
+\[
+                     p:\prod_{e:E(h)} (f(e)=g(e)).
+\]
+If several such witnesses must agree under further editing, additional coherence conditions appear. This is a reason to investigate dependent types and higher structures \cite{hott,riehl}. The direction of spending or granting approval should be modeled separately from the invertibility of identity paths.
+
+\sub{Next steps and limits}
+\textbf{Partial access.} For a family of queries and actor-specific read permissions, minimize the message length over decision trees whose allowed addresses depend on the receiver. Begin with two roles, an editor who can inspect all stems and a reviewer restricted to the final mix. Compare a common handoff with separate messages. Identical counts can conceal different access costs.
+
+\textbf{Concurrent repairs.} Let the editor move the reveal and the composer shift the radio cue in separate branches. Test both execution orders. Agreement of the finished exports is only the first check. Compare which permissions and evidence survive each order. A genuine difference in rights should block an identification of the two histories even when the waveforms coincide.
+
+\textbf{Limits of the model.} Our finite results assume exact records and known questions. A listener may recognize a transformed melody missed by the annotators. For disputed cases, retain competing annotations and ask whether the decision is invariant across them. If it changes, send the disputed interval to a human reviewer.
+
+Who answers for the third occurrence? The coordinator tracks the count, the reviewer listens to the mix, and the director decides whether the rule should change.
+
+\sub{References}
+\begingroup\footnotesize
+\renewcommand{\section}[2]{}
+\begin{thebibliography}{9}\setlength{\itemsep}{2pt}\setlength{\parskip}{0pt}
+\bibitem{abr} S. Abramsky. \href{https://arxiv.org/abs/1208.6416}{Relational databases and Bell's theorem}. 2012.
+\bibitem{rw} P. J. Ramadge and W. M. Wonham. \href{https://doi.org/10.1137/0325013}{Supervisory control of a class of discrete event processes}. \emph{SIAM J. Control Optim.} 25, 1987.
+\bibitem{li} E. Li, F. Stutz, T. Wies and D. Zufferey. \href{https://arxiv.org/abs/2305.17079}{Complete multiparty session type projection with automata}. 2023.
+\bibitem{ner} A. Nerode. Linear automaton transformations. \emph{Proc. Amer. Math. Soc.} 9, 541--544, 1958.
+\bibitem{wit} H. S. Witsenhausen. \href{https://doi.org/10.1109/TIT.1976.1055607}{The zero-error side information problem and chromatic numbers}. \emph{IEEE Trans. Inf. Theory} 22, 1976.
+\bibitem{bailis} P. Bailis et al. \href{https://arxiv.org/abs/1402.2237}{Coordination avoidance in database systems}. 2014.
+\bibitem{hott} The Univalent Foundations Program. \href{https://homotopytypetheory.org/book/}{Homotopy Type Theory: Univalent Foundations of Mathematics}. 2013.
+\bibitem{riehl} E. Riehl and M. Shulman. \href{https://arxiv.org/abs/1705.07442}{A type theory for synthetic $\infty$-categories}. 2017.
+\end{thebibliography}
+\endgroup
+\end{document}

@@ -1,0 +1,23 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "coherentia"
+version = "0.2.0"
+description = "Finite decision coherence research framework with a Lean-native verification core"
+requires-python = ">=3.10"
+dependencies = []
+
+[project.optional-dependencies]
+dev = ["pytest>=7"]
+notebook = ["jupyter", "matplotlib"]
+
+[project.scripts]
+coherentia-demo = "coherentia.experiment:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

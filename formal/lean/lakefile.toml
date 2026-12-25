@@ -1,0 +1,6 @@
+name = "coherentia"
+version = "0.2.0"
+defaultTargets = ["Coherentia"]
+
+[[lean_lib]]
+name = "Coherentia"

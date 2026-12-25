@@ -1,0 +1,33 @@
+name: Independent Coherentia checks
+on: [push, pull_request, workflow_dispatch]
+jobs:
+  python:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - run: pip install -e '.[dev]'
+      - run: pytest -q
+      - run: python -m coherentia.experiment --output results
+      - run: python -m coherentia.verify results/verification_inputs.json results/repair_certificate.json
+      - run: python -m coherentia.pv --output results/pv
+      - run: python -m coherentia.verify results/pv/verification_inputs.json results/pv/repair_certificate.json
+  lean:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - run: pip install -e .
+      - uses: leanprover/lean-action@v1
+        with:
+          lake-package-directory: formal/lean
+      - run: lake build
+        working-directory: formal/lean
+      - run: python -m coherentia.experiment --output results
+      - run: python -m coherentia.lean_export results/verification_inputs.json results/repair_certificate.json
+      - run: python -m coherentia.pv --output results/pv
+      - run: python -m coherentia.lean_export results/pv/verification_inputs.json results/pv/repair_certificate.json

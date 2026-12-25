@@ -1,0 +1,433 @@
+{
+  "after_change": {
+    "constitutional": {
+      "detail": [
+        {
+          "admissible": true,
+          "budget": 25,
+          "cost": 15,
+          "missing_goal": [],
+          "overrun": 0
+        },
+        {
+          "admissible": true,
+          "budget": 25,
+          "cost": 15,
+          "missing_goal": [],
+          "overrun": 0
+        }
+      ],
+      "status": "valid"
+    },
+    "epistemic": {
+      "detail": [
+        [
+          {
+            "available": [],
+            "blocked_by": [],
+            "decision": "technical",
+            "justified": false,
+            "missing": {
+              "yield_v1": [
+                "yield_v1"
+              ]
+            }
+          },
+          {
+            "available": [],
+            "blocked_by": [],
+            "decision": "finance",
+            "justified": false,
+            "missing": {
+              "finance_v1": [
+                "finance_v1"
+              ]
+            }
+          },
+          {
+            "available": [
+              "board"
+            ],
+            "blocked_by": [
+              "finance",
+              "technical"
+            ],
+            "decision": "approve",
+            "justified": false,
+            "missing": {
+              "board": []
+            }
+          }
+        ],
+        [
+          {
+            "available": [],
+            "blocked_by": [],
+            "decision": "finance",
+            "justified": false,
+            "missing": {
+              "finance_v1": [
+                "finance_v1"
+              ]
+            }
+          },
+          {
+            "available": [],
+            "blocked_by": [],
+            "decision": "technical",
+            "justified": false,
+            "missing": {
+              "yield_v1": [
+                "yield_v1"
+              ]
+            }
+          },
+          {
+            "available": [
+              "board"
+            ],
+            "blocked_by": [
+              "finance",
+              "technical"
+            ],
+            "decision": "approve",
+            "justified": false,
+            "missing": {
+              "board": []
+            }
+          }
+        ]
+      ],
+      "status": "invalid"
+    },
+    "operational": {
+      "detail": {
+        "certificate": "{\"source\":[\"technical\",\"finance\",\"approve\"],\"steps\":[0],\"target\":[\"finance\",\"technical\",\"approve\"],\"version\":2}",
+        "semantics": "exact final state and cost, explicit independent-swap replay"
+      },
+      "status": "valid"
+    },
+    "structural": {
+      "detail": {
+        "final_left": {
+          "financial": "approved",
+          "project": "approved",
+          "technical": "approved"
+        },
+        "final_right": {
+          "financial": "approved",
+          "project": "approved",
+          "technical": "approved"
+        },
+        "left": [
+          "technical",
+          "finance",
+          "approve"
+        ],
+        "right": [
+          "finance",
+          "technical",
+          "approve"
+        ]
+      },
+      "status": "valid"
+    }
+  },
+  "original": {
+    "constitutional": {
+      "detail": [
+        {
+          "admissible": true,
+          "budget": 25,
+          "cost": 15,
+          "missing_goal": [],
+          "overrun": 0
+        },
+        {
+          "admissible": true,
+          "budget": 25,
+          "cost": 15,
+          "missing_goal": [],
+          "overrun": 0
+        }
+      ],
+      "status": "valid"
+    },
+    "epistemic": {
+      "detail": [
+        [
+          {
+            "available": [
+              "yield_v1"
+            ],
+            "blocked_by": [],
+            "decision": "technical",
+            "justified": true,
+            "missing": {
+              "yield_v1": []
+            }
+          },
+          {
+            "available": [
+              "finance_v1"
+            ],
+            "blocked_by": [],
+            "decision": "finance",
+            "justified": true,
+            "missing": {
+              "finance_v1": []
+            }
+          },
+          {
+            "available": [
+              "board"
+            ],
+            "blocked_by": [],
+            "decision": "approve",
+            "justified": true,
+            "missing": {
+              "board": []
+            }
+          }
+        ],
+        [
+          {
+            "available": [
+              "finance_v1"
+            ],
+            "blocked_by": [],
+            "decision": "finance",
+            "justified": true,
+            "missing": {
+              "finance_v1": []
+            }
+          },
+          {
+            "available": [
+              "yield_v1"
+            ],
+            "blocked_by": [],
+            "decision": "technical",
+            "justified": true,
+            "missing": {
+              "yield_v1": []
+            }
+          },
+          {
+            "available": [
+              "board"
+            ],
+            "blocked_by": [],
+            "decision": "approve",
+            "justified": true,
+            "missing": {
+              "board": []
+            }
+          }
+        ]
+      ],
+      "status": "valid"
+    },
+    "operational": {
+      "detail": {
+        "certificate": "{\"source\":[\"technical\",\"finance\",\"approve\"],\"steps\":[0],\"target\":[\"finance\",\"technical\",\"approve\"],\"version\":2}",
+        "semantics": "exact final state and cost, explicit independent-swap replay"
+      },
+      "status": "valid"
+    },
+    "structural": {
+      "detail": {
+        "final_left": {
+          "financial": "approved",
+          "project": "approved",
+          "technical": "approved"
+        },
+        "final_right": {
+          "financial": "approved",
+          "project": "approved",
+          "technical": "approved"
+        },
+        "left": [
+          "technical",
+          "finance",
+          "approve"
+        ],
+        "right": [
+          "finance",
+          "technical",
+          "approve"
+        ]
+      },
+      "status": "valid"
+    }
+  },
+  "repair_certificate": {
+    "context_digest": "9573118b91c8360e8a9d30c7e769063c3c7d34a1086af360575b19e6b014230e",
+    "model_digest": "1f36a9fc9b66aae9bc5dbfcaaf17d8fcbc1f328b08f1b460d20c0171aa3372b9",
+    "moves": [
+      [
+        "finance",
+        "finance_recheck"
+      ],
+      [
+        "technical",
+        "technical_recheck"
+      ]
+    ],
+    "operational_certificate": "{\"source\":[\"technical_recheck\",\"finance_recheck\",\"approve\"],\"steps\":[0],\"target\":[\"finance_recheck\",\"technical_recheck\",\"approve\"],\"version\":2}",
+    "source": [
+      [
+        "technical",
+        "finance",
+        "approve"
+      ],
+      [
+        "finance",
+        "technical",
+        "approve"
+      ]
+    ],
+    "target": [
+      [
+        "technical_recheck",
+        "finance_recheck",
+        "approve"
+      ],
+      [
+        "finance_recheck",
+        "technical_recheck",
+        "approve"
+      ]
+    ],
+    "version": 2
+  },
+  "repaired": {
+    "constitutional": {
+      "detail": [
+        {
+          "admissible": true,
+          "budget": 25,
+          "cost": 18,
+          "missing_goal": [],
+          "overrun": 0
+        },
+        {
+          "admissible": true,
+          "budget": 25,
+          "cost": 18,
+          "missing_goal": [],
+          "overrun": 0
+        }
+      ],
+      "status": "valid"
+    },
+    "epistemic": {
+      "detail": [
+        [
+          {
+            "available": [
+              "yield_v2"
+            ],
+            "blocked_by": [],
+            "decision": "technical_recheck",
+            "justified": true,
+            "missing": {
+              "yield_v2": []
+            }
+          },
+          {
+            "available": [
+              "finance_v2"
+            ],
+            "blocked_by": [],
+            "decision": "finance_recheck",
+            "justified": true,
+            "missing": {
+              "finance_v2": []
+            }
+          },
+          {
+            "available": [
+              "board"
+            ],
+            "blocked_by": [],
+            "decision": "approve",
+            "justified": true,
+            "missing": {
+              "board": []
+            }
+          }
+        ],
+        [
+          {
+            "available": [
+              "finance_v2"
+            ],
+            "blocked_by": [],
+            "decision": "finance_recheck",
+            "justified": true,
+            "missing": {
+              "finance_v2": []
+            }
+          },
+          {
+            "available": [
+              "yield_v2"
+            ],
+            "blocked_by": [],
+            "decision": "technical_recheck",
+            "justified": true,
+            "missing": {
+              "yield_v2": []
+            }
+          },
+          {
+            "available": [
+              "board"
+            ],
+            "blocked_by": [],
+            "decision": "approve",
+            "justified": true,
+            "missing": {
+              "board": []
+            }
+          }
+        ]
+      ],
+      "status": "valid"
+    },
+    "operational": {
+      "detail": {
+        "certificate": "{\"source\":[\"technical_recheck\",\"finance_recheck\",\"approve\"],\"steps\":[0],\"target\":[\"finance_recheck\",\"technical_recheck\",\"approve\"],\"version\":2}",
+        "semantics": "exact final state and cost, explicit independent-swap replay"
+      },
+      "status": "valid"
+    },
+    "structural": {
+      "detail": {
+        "final_left": {
+          "financial": "approved",
+          "project": "approved",
+          "technical": "approved"
+        },
+        "final_right": {
+          "financial": "approved",
+          "project": "approved",
+          "technical": "approved"
+        },
+        "left": [
+          "technical_recheck",
+          "finance_recheck",
+          "approve"
+        ],
+        "right": [
+          "finance_recheck",
+          "technical_recheck",
+          "approve"
+        ]
+      },
+      "status": "valid"
+    }
+  },
+  "verification_backend": "python-replay"
+}

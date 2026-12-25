@@ -1,0 +1,307 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype,amsmath,amssymb,amsthm,mathtools,booktabs,tabularx,array}
+\usepackage[a4paper,margin=23mm,top=23mm,bottom=23mm]{geometry}
+\usepackage{xcolor,tikz}
+\usetikzlibrary{arrows.meta,positioning,calc}
+\usepackage{fancyhdr}
+\usepackage[colorlinks=true,linkcolor=blue!40!black,citecolor=blue!40!black,urlcolor=blue!45!black]{hyperref}
+\definecolor{ink}{HTML}{1B2838}\definecolor{teal}{HTML}{36536A}
+\usepackage{titlesec}
+\titleformat{\section}{\large\bfseries}{\thesection.}{.6em}{}
+\titleformat{\subsection}{\normalsize\bfseries}{\thesubsection}{.6em}{}
+\titlespacing*{\section}{0pt}{1.5ex plus .4ex}{.7ex}
+\titlespacing*{\subsection}{0pt}{1.2ex}{.45ex}
+\pagestyle{fancy}\fancyhf{}\fancyhead[L]{\small\sffamily\color{ink}THE GEOMETRY OF DECISIONS}\fancyhead[R]{\small\sffamily Research draft $\cdot$ v0.2}\fancyfoot[C]{\small\thepage}\renewcommand{\headrulewidth}{0.35pt}\setlength{\headheight}{14pt}
+\setlength{\parindent}{1.1em}\setlength{\parskip}{.1em}
+\newtheorem{proposition}{Proposition}\theoremstyle{definition}\newtheorem{definition}{Definition}
+\newcommand{\Hist}{\mathsf{Hist}}\newcommand{\Adm}{\mathsf{Adm}}\newcommand{\Just}{\mathsf{Just}}\newcommand{\Safe}{\mathsf{Safe}}\newcommand{\Obs}{\mathsf{Obs}}\newcommand{\Hom}{\operatorname{Hom}}\newcommand{\id}{\mathrm{id}}\newcommand{\Type}{\mathcal{U}}\newcommand{\NN}{\mathbb{N}}
+\hypersetup{pdftitle={The Geometry of Decisions: Directed Histories, Higher Coherence, and Contextual Certification},pdfauthor={Mirco A. Mannucci}}
+\begin{document}
+\begin{center}
+{\small\sffamily\bfseries\color{teal} RESEARCH NOTE \enspace / \enspace PRELIMINARY DRAFT}\\[1.1em]
+{\Huge\bfseries\color{ink} The Geometry of Decisions}\\[.55em]
+{\Large Directed Histories, Higher Coherence, and Contextual Certification}\\[.9em]
+{\large Mirco A. Mannucci, Ph.D.}\\[.35em]
+{\small December 8, 2026 \enspace $\cdot$ \enspace Draft v0.2 --- for discussion}
+\end{center}
+\begin{abstract}
+We consider the problem of equipping a directed presentation of processes with proof-relevant, context-dependent certificates, in such a way that comparisons of processes can themselves be certified. The motivating examples are architectural decisions and distributed decision-making, but the question is one of compositional semantics. We survey relevant results in homotopy type theory, synthetic higher category theory, polygraphic rewriting, compositional process semantics and truth maintenance. At the algebraic level we give a finite-dimensional starting point: a strict 2-category of histories, decorated by families of certificates and relations over its 2-cells. We spell out sufficient conditions for these data to assemble into a strict 2-category over the underlying presentation. A comparison may exist in the base without lifting to the certified structure; hence semantic equivalence and admissible substitution are distinct. We also examine how changes in evidence obstruct transport, how constraints can destroy confluence, and what additional structure a genuinely proof-relevant higher semantics would require. The constructions are elementary; the proposed synthesis and its extension to directed type theory are questions for further research, not claims of a new coherence theorem.
+\end{abstract}
+\noindent\textbf{Keywords:} homotopy type theory; directed type theory; higher categories; architectural decisions; provenance; coherence; agentic AI.
+
+\section{Introduction: from traceability to coherence}
+An architectural decision record normally captures a choice, alternatives, rationale, and consequences. When many such records interact, however, a trace of the choices does not itself establish that the resulting architecture is realizable. A procurement decision may be compatible with a security decision at the level of declared interfaces but exceed a project-wide resource limit once other commitments are considered. A recommendation may have been justified when adopted yet be unreliable in the light of later evidence. An independently approved agent action may be incompatible with another independently approved action.
+
+The motivating question is therefore not merely how to retrieve a record, but how to represent and verify relations between \emph{histories of decisions}, including changes to the grounds on which such relations were established. The work is motivated by discussions with Srinivas Gutta on architectural traceability and global admissibility and with Dr. Kaleta on the distinction between historical structural coherence and continuing epistemic justification. Their observations are acknowledged as intellectual motivation, not as a claim of co-authorship or endorsement.
+
+We propose to use the term \emph{geometry of decisions} for a research program that brings these concerns together. Its principal commitments are directionality, typed composition, explicit witnesses, contextual certification, and preservation of historical reasoning. The central claim to investigate is not that every organization is intrinsically an $\infty$-category, but that selected higher-dimensional structures can express and verify relations that would otherwise remain implicit in ordinary records. More precisely, given a directed presentation $\mathcal C$ and a notion of certificate over each arrow, when do certificates compose and when do 2-cells in $\mathcal C$ lift to comparisons between certified arrows? When do the resulting lift relations respect higher coherence, and how do they change as the context varies? This formulation separates the categorical problem from the application domain. The following sections develop a set-level model and identify the points where proof-relevant and homotopical generalizations become substantive.
+
+\section{Mathematical foundations: identities and directed change}
+\subsection{What HoTT contributes}
+In ordinary dependent type theory, a judgment $a:A$ asserts that $a$ inhabits $A$. An identity type $\mathsf{Id}_A(a,b)$ can itself have inhabitants, and identities between such inhabitants can be studied recursively. In the homotopical interpretation, types behave as spaces, terms as points, identities as paths, and iterated identities as higher paths \cite{hott}. This makes witnesses of identity mathematical objects rather than mere Boolean attributes; equivalences of types can be related to identities through univalence. Higher inductive types additionally permit presentations with generators for points and paths, together with specified higher-dimensional relations.
+
+For an application, the relevant question is what the type actually represents. A path in a type of configurations may express identity or an equivalence under a chosen representation. It must not automatically be interpreted as an executable organizational action. A purchase, a data disclosure, or the passage of time cannot in general be undone. The groupoidal structure of ordinary identity types would supply inverses that such actions do not possess. Even univalence, which relates equivalence of types to identity in a universe, does not make two business processes interchangeable just because they have similar stated goals.
+
+\subsection{Directed type theory and higher categories}
+Let $\mathcal C$ be a category of configurations and directed histories. A morphism $p:x\to y$ records a possible transition, and $q\circ p$ denotes sequential composition when the interfaces match. In a higher-dimensional version, parallel histories can be compared by cells with prescribed boundaries. One possible approximation is a category enriched in groupoids (a strict 2-category with invertible 2-cells): arrows are directed, while the comparison cells are invertible. Non-invertible refinements or simulations require a more general 2-category or a suitable $(\infty,2)$-categorical model.
+
+Riehl and Shulman's synthetic $\infty$-category theory \cite{riehl} develops a simplicial extension of HoTT. In a Segal type, the type of composites together with their witnessing triangles is contractible for composable arrows; this expresses composition and its coherences without requiring arbitrary choices of associators. Rezk completeness is a further condition relating equivalences to identities. These constructions offer a route toward an internal language for directed processes; they do not themselves provide a semantics of money, authority, or organizational evidence.
+
+North's directed type theory \cite{north} introduces a homomorphism type former to represent directed paths and categorical morphisms, with an interpretation in small categories and a motivation from concurrency. Directed algebraic topology likewise studies execution paths subject to an orientation that respects time \cite{concurrency}. The distinction between equality, directed change, and directed refinement will be essential throughout this proposal.
+
+\subsection{Three different relations}
+For histories $p,q:x\to y$, write $p=q$ only for equality in the chosen type or formal model. Write $p\sim_O q$ for equivalence under an observation regime $O$. Write $p\Rightarrow q$ for a directed refinement or repair, when such a relation is defined. These notions have different algebraic properties: an observational equivalence can be symmetric, a repair generally is not, and neither need correspond to a physical reversal. In particular, equivalence in one observation regime does not entail equivalence in a finer one. The design of observation regimes is part of the research problem, not a detail to delegate to an informal similarity metric.
+
+\section{Related research: what is already available?}
+\subsection{Change histories and rewriting}
+Angiuli, Morehouse, Licata, and Harper's \emph{Homotopical patch theory} \cite{patch} is a direct programming application of HoTT. It models repository contexts and patches through higher inductive presentations, with equations between patches and interpretation of patches in semantic models. It provides a concrete precedent for treating changes and their laws as objects of formal reasoning. In its groupoidal presentation the patch laws have invertible structure; the authors themselves identify non-invertible patches as a direction for further work. A business decision, unlike a reversible software edit, also has commitments and consequences outside the formal state.
+
+Kraus and von Raumer \cite{kraus} derive a rewriting coherence theorem under well-foundedness and confluence hypotheses, using higher-dimensional rewriting to obtain applications in HoTT. The key methodological lesson is that systematic local coherence data can sometimes control global path relations. This is more precise than assuming that any local agreement ensures global agreement. In a complementary algebraic tradition, Guiraud and Malbos \cite{polygraph} survey coherent presentations and finite derivation type via polygraphs, including Squier's results on critical branchings. Such presentations give an explicit candidate for generating and checking coherence cells rather than manually recording every pair of histories.
+
+\subsection{Processes, concurrency, and resource constraints}
+Compositional process semantics already offers a substantial mathematical toolkit. Breiner, Jones, and Subrahmanian \cite{nist} use symmetric monoidal categories and string diagrams in industrial process planning, addressing abstraction levels, temporal aspects, and process revision. Baez and Master \cite{petri} develop compositional semantics of open Petri nets, which can express resources and concurrent behavior through explicit interfaces. Both suggest ways of interpreting a decision presentation in a domain model instead of equating diagrammatic coherence with physical feasibility.
+
+Compositional game theory is especially relevant to the decision-making interpretation. Ghani, Hedges, Winschel and Zahn \cite{ghani} formulate open games as morphisms of a symmetric monoidal category, with sequential and parallel composition. Their work supplies an established account of compositional strategic behavior, including dependence on context through continuations and best-response relations. The present question is different: how to retain, compare and revalidate certificates of processes. An open-game semantics would be a natural candidate when a decision depends on strategic interaction rather than only a deterministic state transition. It would be premature to identify a coherence witness with an equilibrium or to assert that the construction below already applies monoidally to open games.
+
+An especially important adjacent result is invariant confluence in distributed databases \cite{bailis}. It characterizes, under its database and merge model, when invariant-preserving operations can execute without coordination. This is a serious baseline for any proposed theory of independent agent decisions; the higher-dimensional proposal should not rediscover the same result under different terminology. Its possible extension is to retain typed comparison witnesses and contextual justification when a merge, reordering, or repair is certified.
+
+\subsection{Architectural knowledge and epistemic maintenance}
+Zimmermann et al. \cite{zimmermann} explicitly model architectural decision issues, alternatives, dependencies, and integrity constraints, with production rules and tool support. This shows that formal verification of architectural decision dependencies predates our proposal. Doyle's truth maintenance system \cite{doyle} and de Kleer's assumption-based system \cite{dekleer} provide foundations for tracking and revising justifications; W3C PROV \cite{prov} provides a standard vocabulary for provenance interchange. Provenance semirings \cite{semiring} distinguish alternative and joint contributions to query results. Necula's proof-carrying code \cite{pcc} gives a conceptual precedent for checking evidence attached to an untrusted artifact.
+
+The proposed synthesis is thus not a replacement for these results. It asks whether explicit higher-dimensional comparison structures can organize process, evidence, and admissibility within a common formal interface. A selective survey cannot establish that this combination is unprecedented; a broader systematic review is needed before making any novelty claim.
+
+\section{A directed presentation of decision histories}
+\subsection{The history layer}
+Fix a versioned transition specification $G$. Its vertices are typed configurations, and its directed edges $e:x\to y$ are primitive changes. A configuration includes whatever is necessary to type future actions: architectural interfaces, relevant commitments, and resource or policy state where appropriate. Actual event identifiers, timestamps, and evidence records can be retained in an append-only event layer, distinct from the abstract transition system. The free category $F(G)$ contains the finite composable histories, including empty histories. For a path $p=e_n\cdots e_1$, denote by $p_{\le i}$ its prefix of length $i$.
+
+Introduce a family $R$ of generating comparison cells between parallel histories. For example, if two independent changes can be made in either order, introduce a cell $\alpha:h\circ f\Rightarrow k\circ g$. The free strict 2-category on this computad provides vertical and horizontal composition, identities, whiskering and interchange. If the comparison means certified symmetric equivalence, one may freely invert only the designated comparison cells to obtain a $(2,1)$-category. Directed repair cells must not be inverted. In either case the construction gives syntax, not soundness: a generator becomes a valid domain comparison only when its semantic interpretation is justified.
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[>=Stealth, every node/.style={font=\small}, state/.style={draw=ink,fill=ink!5,circle,minimum size=8mm,inner sep=1pt}, edge/.style={->,thick,ink}]
+\node[state] (a) at (0,0) {$A$};\node[state] (b) at (3,1.15) {$B$};\node[state] (c) at (3,-1.15) {$C$};\node[state] (d) at (6,0) {$D$};
+\fill[teal!10] (a.center)--(b.center)--(d.center)--(c.center)--cycle;
+\draw[edge] (a)--node[above left]{$f$}(b);\draw[edge] (b)--node[above right]{$h$}(d);\draw[edge] (a)--node[below left]{$g$}(c);\draw[edge] (c)--node[below right]{$k$}(d);
+\draw[teal,very thick,double,->] (3,.55)--node[right]{$\alpha$}(3,-.55);
+\node[anchor=west,text width=39mm] at (6.5,0) {A comparison between histories, not an inverse action.};
+\end{tikzpicture}
+\caption{A generating comparison has explicitly typed source and target composites. Its validity must be interpreted under a declared observation regime.}
+\label{fig:diamond}
+\end{figure}
+
+\subsection{Semantic interpretation and observation}
+Let $O:F(G)\to\mathcal S$ be a functor into a semantic category, for example a category of interface transformations. Define, for parallel histories,
+\begin{equation}
+ p\sim_O q\quad\Longleftrightarrow\quad O(p)=O(q).
+ \label{eq:obs}
+\end{equation}
+Equality here is in the semantic hom-set. In an enriched or type-theoretic semantics one may retain the equality type itself, rather than its truth value. Given a presentation whose comparison generators map to equal arrows, its relations are sound in $\mathcal S$. More refined semantics might use natural isomorphisms or simulations; these require additional coherence conditions. An observation forgetful of expenditures, risk, or time cannot certify equivalence with respect to those quantities.
+
+\begin{proposition}[Contextual stability]
+For the functorial observation in \eqref{eq:obs}, $p\sim_O q$ implies $v\circ p\circ u\sim_O v\circ q\circ u$ for all well-typed contexts $u,v$.
+\end{proposition}
+\begin{proof}
+By functoriality, the images of the two composites are $O(v)O(p)O(u)$ and $O(v)O(q)O(u)$, which are equal by hypothesis.
+\end{proof}
+This elementary result establishes the precise scope of substitution. Mere equality of endpoint states or matching scores is generally insufficient for safe substitution into a process context. Moreover, the proposition is about observations, not current certification: replacing a process with an observationally equivalent one may change its authority, expense, or evidence.
+
+\section{Certificates and four distinct coherence obligations}
+Let $c=(t,\Pi,E,M)$ denote a context with assessment time $t$, policy version $\Pi$, evidence snapshot $E$, and semantic model version $M$. Keep these versions explicit. A certificate is a finite object that can be verified against the specified context. A proof term is one possible kind of certificate; a signed approval, test report, or measurement is another. Each certificate class has its own verification rules and trust assumptions. In particular, a well-typed report of an experiment is not a theorem that its empirical conclusion is true.
+
+For a history $p:x\to y$, define schematic types of witnesses:
+\begin{align*}
+ \mathsf{Str}_c(p)&:\Type &&\text{structural compatibility},\\
+ \mathsf{Op}_c(p)&:\Type &&\text{operational feasibility},\\
+ \Just_c(p)&:\Type &&\text{justification under current evidence},\\
+ \Adm_c(p)&:\Type &&\text{constitutional admissibility}.
+\end{align*}
+The proposed dependent sum packages these obligations:
+\begin{equation}
+ \mathsf{CertHist}_c(x,y)=\sum_{p:\Hist(x,y)}
+ \mathsf{Str}_c(p)\times\mathsf{Op}_c(p)\times\Just_c(p)\times\Adm_c(p).
+ \label{eq:cert}
+\end{equation}
+Here $\Hist(x,y)$ is the type of candidate directed histories. These are specification-level types: their concrete constructors and checkers remain to be developed. Propositional truncation of a witness type can answer whether evidence exists, while retaining untruncated witnesses allows explanation and comparison of certification derivations.
+
+The distinction between structural and operational coherence is significant. Interface specifications can compose while the required hardware is unavailable. An operationally executable action may lack legal authorization. A legal and feasible action may no longer be a sensible decision given recent empirical findings. One global Boolean would hide the reason for rejection; four separately inspectable obligations provide diagnostic information. Nor should an unknown obligation be interpreted as proven false: a checker may reject an invalid witness, accept a valid witness, or return an unresolved obligation.
+
+\subsection{Composition is an obligation, not an automatic privilege}
+A certified arrow followed by another certified arrow does not necessarily give a certified composite. For a policy $\Pi$, let $I_\Pi(x)$ be a state invariant and suppose relevant resource balances and commitments are included in the state. For a primitive action $e:x\to y$ define $\mathsf{Step}_c(e)$ to include its authorization, preconditions, and a witness of invariant preservation in the actual source state. An execution is safe if the initial state satisfies the invariant and every step has an applicable certificate. We do not assume that all policies are state invariants: temporal obligations, deadlines, or separation of duties may require extending the state with a monitor or using explicit trace predicates.
+
+\begin{proposition}[Prefix safety under sequential composition]
+If $I_\Pi(x_0)$ holds and each step $e_i:x_{i-1}\to x_i$ is certified to preserve $I_\Pi$ on its actual source state under a fixed policy version, then $I_\Pi(x_i)$ holds for every prefix, including the final state.
+\end{proposition}
+\begin{proof}
+Induction on the length of the prefix. The initial invariant is the base case; each preservation witness supplies the next case.
+\end{proof}
+This result is deliberately modest. Its application requires state-sensitive validation and a faithful invariant. An independent approval based on a stale resource snapshot is not a preservation witness on the actual composite state. Concurrent execution requires a serialization or interference argument, or a merge invariant appropriate to the system \cite{bailis}. At a policy change, the new invariant must be established anew. The proposition clarifies how local authorization and global admissibility differ: local proofs must compose in a model that contains the global constraints.
+
+\subsection{A displayed structure of certificates}
+\label{sec:displayed}
+The dependent sum in (\ref{eq:cert}) does not by itself define a category, still less a 2-category. The missing data are composition and transport of witnesses. Displayed categories \cite{displayed} make the distinction between a base structure and data lying over it explicit; the following elementary construction uses a similar principle hom-wise. We work in sets and with strict composition to expose the obligations without suppressing them in a general bicategorical formulation.
+
+\begin{definition}[Relational certificate decoration]
+Fix a small strict 2-category $\mathcal C$ and a context $c$. For each arrow $p:x\to y$ choose a set $W(p)$ of accepted certificates (possibly empty). For each 2-cell $\alpha:p\Rightarrow q$ choose a relation
+\[
+ R_\alpha\subseteq W(p)\times W(q).
+\]
+Write $u\,R_\alpha\,v$ if $\alpha$ lifts between those certificates. Supply distinguished $e_x\in W(1_x)$ and functions
+\[
+ m_{q,p}: W(q)\times W(p)\longrightarrow W(qp).
+\]
+Require the following laws, whenever the expressions are typed:
+\begin{enumerate}
+\setlength{\itemsep}{0pt}
+\item $\Delta_{W(p)}\subseteq R_{1_p}$ and $R_\beta\circ R_\alpha\subseteq R_{\beta\cdot\alpha}$ (vertical composition, with $\cdot$ denoting vertical composition of 2-cells).
+\item The $m$ are associative and unital with respect to $e$ (as functions with the evident rebracketing of products).
+\item If $u R_\alpha u'$ and $v R_\beta v'$, for horizontally composable $\alpha:p\Rightarrow p'$ and $\beta:q\Rightarrow q'$, then
+\[
+ m_{q,p}(v,u)\ R_{\beta*\alpha}\ m_{q',p'}(v',u').
+\]
+\end{enumerate}
+\end{definition}
+The indices $c$ are suppressed in this definition. Totality of $m$ is a substantive assumption: it may require refining configurations to include resource balances, authorization state and evidence obligations. Alternatively one must restrict the arrows or use a weaker, partially defined composition model. The four witness families in (\ref{eq:cert}) can be used to define $W$ only once such composition laws are justified.
+
+\begin{proposition}[Certified lift construction]
+A relational certificate decoration determines a strict 2-category $\mathcal C_W$ and a strict 2-functor $U:\mathcal C_W\to\mathcal C$, identity on objects. The 1-cells over $p$ are pairs $(p,u)$ with $u\in W(p)$; a 2-cell over $\alpha:p\Rightarrow q$ from $(p,u)$ to $(q,v)$ exists precisely when $u R_\alpha v$, and is then unique over $\alpha$ for those endpoints.
+\end{proposition}
+\begin{proof}
+Take the indicated pairs as arrows. Define their composite using $m$ and the base composite; the specified associativity and unit laws give a category of 1-cells. In each hom-category, take the 2-cells to be the base cells satisfying the indicated relation. Law (1) supplies identities and vertical composition. Law (3) supplies horizontal composition, including whiskering. Both sides of the interchange law have the same boundaries and project to the same base 2-cell by interchange in $\mathcal C$. Since a lift with fixed endpoints over a fixed base cell is unique, the two sides coincide. The same argument verifies the remaining 2-category laws, and projection preserves all operations.
+\end{proof}
+
+This proposition is a bookkeeping lemma, not a general solution of coherence. It locates precisely the obligations that an application must discharge. In particular, $U$ need not be full on hom-categories. Even an invertible $\alpha$ in the base need not lift; and a lift of $\alpha$ is invertible precisely when the reverse relation contains the reversed pair over $\alpha^{-1}$. Thus forgetting certificates can destroy information essential to substitution. If each $R_\alpha$ is the graph of a total function and these functions preserve identities and composition, each hom projection is a discrete opfibration. This special case supplies canonical forward transport, but revocable evidence is a reason not to assume it in general.
+
+\paragraph{A finite instance.} Fix a finite set $E$ of evidence identifiers and an accepted subset $V\subseteq E$. Assign requirements $Q(p)\subseteq E$ to arrows with $Q(1_x)=\varnothing$ and $Q(qp)=Q(q)\cup Q(p)$. Set
+\[
+ W_V(p)=\{u\subseteq V\mid Q(p)\subseteq u\},\qquad
+ uR_\alpha v\iff u=v.
+\]
+The equality relation is restricted to the appropriate certificate sets. Union gives $m$, and $\varnothing$ gives the units. Vertical and horizontal closure follow from equality and associativity of union, so Proposition 3 applies. For parallel generators $p,q$ with $Q(p)=\{a\}$ and $Q(q)=\{b\}$, and a base comparison $\alpha:p\Rightarrow q$, the certificate $\{a\}$ over $p$ cannot lift along $\alpha$ if $a\ne b$, even when $a,b\in V$. The larger witness $\{a,b\}$ does lift. The example models reuse of the same support rather than arbitrary re-certification. If $V'\subseteq V$, the corresponding decorated 2-category includes into the one for $V$; revocation in the opposite direction admits no general total lift. In fact, the intersection of two accepted sets corresponds exactly to the intersection of their decorated subcategories inside the one for $E$. This elementary model is monotone in accepted evidence and does not represent negative evidence or uncertainty; its purpose is to exhibit a concrete failure of lifting and a well-defined context dependence.
+
+A proof-relevant extension would replace the relation by a family of types $L_\alpha(u,v)$ with specified composition operations. Interchange and associativity would then require explicit equalities or coherent higher cells; the uniqueness argument above would no longer apply. An appropriate higher displayed or fibred semantics is an open direction. This is the point at which the HoTT interpretation can contribute more than the set-level construction, rather than simply renaming records as paths.
+
+\section{Coherence by construction: branching, gluing, and repair}
+\subsection{Rewriting presentations}
+A computationally useful starting point is a rewrite relation on histories, where elementary rules replace a subhistory by a semantically sound alternative with the same boundaries. These rules might express the commutation of independent actions, normalization of redundant operations, or compilation of an abstract process into an equivalent implementation. Distinguish these equivalence-preserving rules from directed repairs that alter the specification or its semantics.
+
+If an oriented rewrite system is terminating and locally confluent, Newman's lemma gives confluence: any two reductions from a common history can be joined \cite{kraus,polygraph}. A terminating confluent system has unique normal forms (as syntactic objects). Thus two histories connected by the equivalence generated by the rewrite rules have a common normal form. Conversely, equal normal forms witness their equivalence in that generated relation. This provides a practical decision procedure when the reduction strategy is effective. It does not show that all semantically equivalent processes have the same normal form unless completeness of the presentation has separately been proved.
+
+There is a further obstruction: confluence need not survive restriction to certified histories. Consider a terminating diamond $a\to b\to d$ and $a\to c\to d$. Suppose $a,b,c$ are certified but $d$ is not, and retain only edges with certified endpoints. The restricted system has two distinct normal forms $b,c$ reachable from $a$. Hence confluence in the base does not imply confluence of a certified subsystem. A useful sufficient hypothesis for the restricted system is closure under a chosen family of joining reductions for every local peak; termination is inherited, and Newman's lemma then applies to the restriction. Whether such closure is possible under nonmonotone policies is a separate problem. This example is independent of the particular interpretation of a certificate.
+
+A coherent presentation requires more than normal forms. Different derivations to a normal form may themselves have nontrivial relationships. Higher-dimensional rewriting studies how additional cells account for critical branchings and relations between derivations. One must verify the hypotheses of the appropriate coherence theorem; confluence of histories alone does not make every diagram of proofs commute. For our purposes, it may suffice initially to retain explicit comparison derivations, then introduce 3-cells only where multiple derivations of a comparison matter.
+
+\subsection{Local agreement does not guarantee global feasibility}
+Three workstreams can agree on every pairwise interface and still exceed a shared budget. More generally, let $U_i$ be local views with solution sets $S_i$ and restrictions to overlaps. A matching family $(s_i)$ satisfies all specified overlap equalities. The set of global solutions $S$ has a restriction map
+\[
+ S\longrightarrow \operatorname{Match}(S_i).
+\]
+Existence of gluing is surjectivity, and uniqueness is injectivity, for a set-level model. A sheaf condition gives both for a presheaf on a site and its covering families. In a homotopical version one would ask whether $S(U)\to\operatorname{holim} S(U_{\bullet})$ is an equivalence for the relevant descent diagram (with a specified coverage and descent notion). That is a condition to establish, not a consequence of representing processes by higher cells. But if the global constraint is absent from the local views and overlaps, the map need not be surjective. A global resource predicate can exclude a matching family even though it is structurally compatible. This suggests treating resource and policy constraints as explicit global obligations rather than assuming that a sheaf-like model solves them. Local-to-global theorems are valuable precisely when their hypotheses specify which information must be visible locally.
+
+\subsection{Repair as a separate mathematical problem}
+Given an invalid history or candidate plan $p$, let $\mathsf{Repair}_c(p)$ be the type of pairs $(q,w)$ where $q$ has the required boundary or an approved revised boundary, and $w$ verifies the specified obligations in context $c$. A cost function $K(p,q)$ can measure the amount of change, new expenditure, or risk. In a finite candidate space, one can search for an admissible minimizer. The choice of metric is a stakeholder decision, and different metrics can produce different optima. A diagnostic counterexample or an unsatisfiable constraint core is useful even when no repair exists. A repair proposal is not an instruction to execute the change: irreversible operations still require authorization and a fresh safety check. The desired outcome is a constructive explanation of why the change restores the stated obligations.
+
+\section{Worked example: an enterprise AI deployment}
+Consider an enterprise introducing an inference service. The configuration contains an interface version $i$, a security mode $s$, a model location $\ell$, and committed budget $b$. The total authorized budget is 100 units. An existing commitment of 20 units has already been made. The example uses invented numbers solely to expose the mathematical distinctions; no industrial performance claim is made.
+
+\subsection{A genuine comparison and a failed one}
+Let $f$ update the API from version 1 to version 2 at cost 10; let $g$ enable an audit-log format at cost 5. Assume neither step reads or writes the other's modified field, and both additive charges fit the budget. On the functional and aggregate-budget observation, the two orders have the same final effect. A generating square as in Figure~\ref{fig:diamond} witnesses commutation; its checker must verify both orders are defined and the resource and observation conditions hold. The event log nevertheless distinguishes them. If policy instead requires auditing to be enabled before any API change, one order is inadmissible and the square is not a certified interchange under that policy.
+
+In a separate planning scenario, starting again at $b=20$, introduce two deployment components: $a$, a model-hosting reservation of 50 units, and $d$, an observability reservation of 40 units. Both are independently acceptable when evaluated against the original $b=20$. But their combination commits $110$ units. Updating a single shared budget ledger produces the following result:
+\begin{center}
+\small
+\begin{tabularx}{\linewidth}{@{}lrrX@{}}\toprule
+History & Committed & Headroom & Budget result\\\midrule
+Initial state & 20 & 80 & Valid\\
+$a$ alone & 70 & 30 & Valid\\
+$d$ alone & 60 & 40 & Valid\\
+$d\circ a$ & 110 & $-10$ & Invalid; second commitment blocked\\
+$a\circ d$ & 110 & $-10$ & Invalid; second commitment blocked\\
+$a$ plus revised $d'$ & 100 & 0 & Valid under budget only\\\bottomrule
+\end{tabularx}
+\end{center}
+The invalid rows are proposed effects, not executed transactions. The revised reservation $d'$ costs 30 and must also satisfy operational and security requirements. The fact that two arithmetic update functions commute is not evidence that their joint execution is authorized. An atomic reservation or an invariant-preserving coordination mechanism is necessary when concurrent commitments can consume the same headroom.
+
+\subsection{Why higher cells could matter}
+Suppose three independent interface edits $u,v,w$ can be performed in any order. Assume that all six orders are feasible and that the swap rules have been certified on the relevant source configurations. There are two ways to reverse $uvw$ using adjacent swaps:
+\begin{align*}
+ uvw&\Rightarrow vuw\Rightarrow vwu\Rightarrow wvu,\\
+ uvw&\Rightarrow uwv\Rightarrow wuv\Rightarrow wvu.
+\end{align*}
+Both yield comparison derivations with the same boundary. A higher cell between them records a compatibility law for the swap witnesses, not a new execution. This is analogous to braid coherence for adjacent interchanges. Pairwise commutation alone does not supply a 3-cell in an arbitrary presentation; the witness must be constructed or postulated and validated in a chosen semantics. If the two derivations merely certify equality in a set-valued semantics, proof irrelevance makes the distinction trivial there. Nontrivial higher data becomes useful when the derivations carry additional structured evidence, when their provenance matters, or when a richer semantic target distinguishes them. This is a testable reason to retain higher-dimensional information, rather than an argument that every process requires infinitely many levels.
+
+\section{Evolving justification and proof-carrying history}
+\subsection{The temporal problem}
+Suppose a decision $p$ deploys a remote inference service. Its justification rests on a security attestation $a$ and a latency evaluation $l$. A later investigation revokes the attestation. The old decision and the historical certificate must remain part of the record. What changes is the ability to present that certificate as sufficient evidence in a later context. Write $E_0$ and $E_1$ for the two evidence snapshots, with $a$ accepted in $E_0$ but revoked in $E_1$. There is no general implication $\Just_{c_0}(p)\to\Just_{c_1}(p)$. Historical validity is a statement about the previous context, not a perpetual entitlement to rely on its conclusion.
+
+One useful finite model associates a claim $z$ with a collection $\mathcal W(z)$ of finite support sets. Every set is a sufficient support under a declared inference rule; different sets are alternatives. In a simplified positive, Boolean evidence semantics, with $V_c$ the set of accepted atomic evidence identifiers,
+\[
+ \mathsf{Supported}_c(z)\iff \exists W\in\mathcal W(z)\; W\subseteq V_c.
+\]
+This borrows the idea of alternative assumption environments from truth maintenance \cite{doyle,dekleer} and can be related to Boolean evaluation of provenance expressions \cite{semiring}. For example, if the support expression is $a\,l + r$, an independently sufficient replacement assessment $r$ preserves support when $a$ is revoked, provided $r$ remains valid. Without it, the original justification becomes insufficient. Real-world negative evidence, competing interpretations, thresholds and expiry conditions require a richer semantics; the Boolean abstraction is not a universal epistemic logic.
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[>=Stealth, every node/.style={font=\small}, bx/.style={draw=ink,rounded corners=2pt,fill=ink!4,minimum width=35mm,minimum height=9mm,align=center}]
+\node[bx] (a) at (0,0) {$a$: attestation};\node[bx] (l) at (0,-1.05) {$l$: latency test};\node[bx] (r) at (0,-2.1) {$r$: alternative};
+\node[bx,minimum width=22mm] (and) at (3,-.5) {AND};\node[bx,minimum width=22mm] (or) at (5.2,-1.05) {OR};\node[bx,fill=teal!9,minimum width=29mm] (z) at (8,-1.05) {Claim $z$};
+\draw[->,ink] (a)--(and);\draw[->,ink] (l)--(and);\draw[->,ink] (and)--(or);\draw[->,ink] (r)--(or);\draw[->,teal,thick] (or)--(z);
+\end{tikzpicture}
+\caption{Alternative support for a claim. Revocation propagates through the dependent derivation, but independent sufficient evidence may preserve justification.}
+\end{figure}
+
+\subsection{Transport of evidence is not automatic}
+For each historical artifact $p$, let $c\mapsto\Just_c(p)$ describe its context-dependent justification. Ordinary HoTT transport along an identity between contexts is legitimate for a dependent family. An update of evidence or policy, however, is normally a directed transition $c\to c'$ rather than an identity; there need not be a total map $\Just_c(p)\to\Just_{c'}(p)$. A partial or proof-relevant revalidation relation can instead record which witnesses survive, which fail, and what additional obligations arise. The same distinction applies to comparison cells: an equivalence certified under an old policy may no longer be certified under a new one even if its structural boundary and historical record are unchanged.
+
+A proof-carrying history architecture should therefore preserve the original artifact, the exact checker and model versions, the evidence identifiers, the assessment timestamp, and later revalidation outcomes. Provenance identifies where evidence came from, whereas validation identifies which claims are currently supported by it. These are complementary, not interchangeable, activities. The user-facing explanation should distinguish an expired certificate, a contradicted assumption, and missing evidence; it should not silently relabel a formerly approved decision as if it had never been approved.
+
+\section{Research program, evaluation, and limitations}
+\subsection{A minimal experimental specification}
+The immediate mathematical tasks are to construct nontrivial instances of the relational decoration, establish its closure laws, and determine which lift data must be retained in a proof-relevant generalization. We propose four interfaces: a typed history presentation with persistent event identities; a checker for explicit comparison cells and their whiskering; a context-indexed evidence and policy checker; and a repair search over an explicit finite candidate space. Comparison cells should carry the observation regime and its version, along with the evidence needed for their certification. The architecture should permit ordinary relational or graph storage underneath; the research question concerns semantics, not the physical database layout.
+
+For formalization, a conventional dependent-type proof assistant can encode the finite model and prove invariant-preservation and checker-soundness lemmas. The Rzk work of Kudasov, Riehl and Weinberger \cite{rzk} demonstrates machine-checked reasoning in synthetic $\infty$-category theory, including the Yoneda lemma. It is a promising avenue for the directed theoretical layer, but not evidence that the proposed enterprise model has already been mechanized. A finite 2-dimensional fragment is a more realistic initial target. Only after a substantial case for additional dimensions is established should we commit to a more general higher-categorical implementation.
+
+\subsection{Evaluation and criteria for success}
+The proposed comparative evaluation should use the same underlying facts, policies, and candidate histories in three models: (i) a dependency graph plus integrity constraints and provenance, (ii) a process model with a constraint solver or model checker, and (iii) the proposed presentation with explicit higher cells and contextual certificates. It is important to allow graph systems to reify edges and proof objects: higher-dimensional structures do not possess an exclusive ability to store such data. Their possible advantage lies in typed composition, reuse, and verified coherence laws.
+
+\begin{center}\small
+\begin{tabularx}{\linewidth}{@{}p{.31\linewidth}X@{}}\toprule
+Benchmark family & Evaluation question\\\midrule
+Independent changes & Are comparison witnesses reusable under valid contexts?\\
+Shared commitments & Are all globally invalid combinations rejected?\\
+Alternative justifications & Is invalidation precise without losing history?\\
+Critical branchings & Can repair or normalizing certificates be constructed?\\
+Multiple derivations & Is a higher compatibility law useful or merely redundant?\\\bottomrule
+\end{tabularx}\end{center}
+Measure correctness against hand-established expected outcomes, false equivalences, missed invalidations, certificate size, checking time, and human effort required to produce or inspect a witness. A failure to outperform or meaningfully complement strong graph-based baselines is a valid negative result. The example in this paper is a specification-level sanity check, not a benchmark result.
+
+\subsection{Open problems and conclusion}
+Four questions deserve priority. First, what observation regimes admit compositional and domain-appropriate equivalence? Second, when can a finite set of comparison generators and coherence laws be certified sufficiently complete for a given process class? Third, how can contextual certificate reuse be sound in the presence of uncertainty, revocation and policy change? Fourth, which global constraints can be decomposed into local obligations, and which require explicit coordination or global search?
+
+The principal limitation is that neither HoTT nor higher categories supply an enterprise's normative or empirical semantics. Those must be modeled and validated, and expressive formalism alone cannot guarantee correct judgment. Nevertheless, the combination of directed histories, explicit higher comparisons, and context-sensitive certification gives a precise research agenda. The long-term question is whether an internal directed type theory can express these lift obligations and support compositional reasoning about them. A related research effort, \emph{HyperCat}, concerns computational representations of higher-dimensional structures; it is a possible future setting for finite examples, not a dependency or a result of the present paper. At present the priority is mathematical clarification and critical discussion of the proposed semantics.
+
+\section*{Acknowledgments and status}
+The author acknowledges the motivating discussions with Srinivas Gutta and Dr. Kaleta. This working paper is intended for critical discussion; its definitions and propositions are preliminary, the illustrative case is synthetic, and no implementation or machine-checked proof is claimed.
+
+\begin{thebibliography}{99}\small
+\bibitem{hott} The Univalent Foundations Program. \emph{Homotopy Type Theory: Univalent Foundations of Mathematics}. Institute for Advanced Study, 2013. \href{https://homotopytypetheory.org/book/}{Book website}; \href{https://arxiv.org/abs/1308.0729}{arXiv:1308.0729}.
+\bibitem{riehl} E. Riehl and M. Shulman. A type theory for synthetic $\infty$-categories. \emph{Higher Structures} 1(1), 147--224, 2017. \href{https://arxiv.org/abs/1705.07442}{arXiv:1705.07442}; \href{https://doi.org/10.21136/HS.2017.06}{doi:10.21136/HS.2017.06}.
+\bibitem{north} P. R. North. Towards a directed homotopy type theory. Preprint, 2018. \href{https://arxiv.org/abs/1807.10566}{arXiv:1807.10566}.
+\bibitem{concurrency} L. Fajstrup, E. Goubault, and M. Raussen. Algebraic topology and concurrency. \emph{Theoretical Computer Science} 357(1--3), 241--278, 2006. \href{https://www.sciencedirect.com/science/article/pii/S030439750600274X}{Publisher record}.
+\bibitem{patch} C. Angiuli, E. Morehouse, D. R. Licata, and R. Harper. Homotopical patch theory. \emph{Journal of Functional Programming} 26, e18, 2016. \href{https://doi.org/10.1017/S0956796816000198}{doi:10.1017/S0956796816000198}.
+\bibitem{kraus} N. Kraus and J. von Raumer. A rewriting coherence theorem with applications in homotopy type theory. \emph{Mathematical Structures in Computer Science} 32, 982--1014; published online 2023. \href{https://arxiv.org/abs/2107.01594}{arXiv:2107.01594}; \href{https://doi.org/10.1017/S0960129523000026}{doi:10.1017/S0960129523000026}.
+\bibitem{polygraph} Y. Guiraud and P. Malbos. Polygraphs of finite derivation type. Survey preprint, 2014. \href{https://arxiv.org/abs/1402.2587}{arXiv:1402.2587}.
+\bibitem{displayed} B. Ahrens and P. LeFanu Lumsdaine. Displayed categories. \emph{Logical Methods in Computer Science} 15(1), 2019. \href{https://arxiv.org/abs/1705.04296}{arXiv:1705.04296}; \href{https://lmcs.episciences.org/5252}{journal version}.
+\bibitem{ghani} N. Ghani, J. Hedges, V. Winschel, and P. Zahn. Compositional game theory. \emph{Proceedings of LICS}, 2018. \href{https://arxiv.org/abs/1603.04641}{arXiv:1603.04641}.
+\bibitem{nist} S. Breiner, A. Jones, and E. Subrahmanian. Categorical models for process planning. \emph{Computers in Industry} 112, 103124, 2019. \href{https://doi.org/10.1016/j.compind.2019.103124}{doi:10.1016/j.compind.2019.103124}.
+\bibitem{petri} J. C. Baez and J. Master. Open Petri nets. \emph{Mathematical Structures in Computer Science} 30, 314--341, 2020. \href{https://doi.org/10.1017/S0960129520000043}{doi:10.1017/S0960129520000043}.
+\bibitem{bailis} P. Bailis, A. Fekete, M. J. Franklin, A. Ghodsi, J. M. Hellerstein, and I. Stoica. Coordination avoidance in database systems. \emph{Proceedings of the VLDB Endowment} 8(3), 185--196, 2014. \href{https://arxiv.org/abs/1402.2237}{Extended version}.
+\bibitem{zimmermann} O. Zimmermann, J. Koehler, F. Leymann, R. Polley, and N. Schuster. Managing architectural decision models with dependency relations, integrity constraints, and production rules. \emph{Journal of Systems and Software}, 2009. \href{https://research.ibm.com/publications/managing-architectural-decision-models-with-dependency-relations-integrity-constraints-and-production-rules}{Publication record}.
+\bibitem{doyle} J. Doyle. A truth maintenance system. \emph{Artificial Intelligence} 12(3), 231--272, 1979. \href{https://doi.org/10.1016/0004-3702(79)90008-0}{doi:10.1016/0004-3702(79)90008-0}.
+\bibitem{dekleer} J. de Kleer. An assumption-based TMS. \emph{Artificial Intelligence} 28(2), 127--162, 1986. \href{https://doi.org/10.1016/0004-3702(86)90080-9}{doi:10.1016/0004-3702(86)90080-9}.
+\bibitem{prov} L. Moreau and P. Missier (eds.). PROV-DM: The PROV Data Model. W3C Recommendation, 30 April 2013. \href{https://www.w3.org/TR/prov-dm/}{W3C specification}.
+\bibitem{semiring} T. J. Green, G. Karvounarakis, and V. Tannen. Provenance semirings. \emph{Proceedings of PODS}, 31--40, 2007. \href{https://doi.org/10.1145/1265530.1265535}{doi:10.1145/1265530.1265535}.
+\bibitem{pcc} G. C. Necula. Proof-carrying code. \emph{Proceedings of POPL}, 106--119, 1997. \href{https://doi.org/10.1145/263699.263712}{doi:10.1145/263699.263712}.
+\bibitem{rzk} N. Kudasov, E. Riehl, and J. Weinberger. Formalizing the $\infty$-categorical Yoneda lemma. \emph{Proceedings of CPP}, 2024. \href{https://doi.org/10.1145/3636501.3636945}{doi:10.1145/3636501.3636945}; \href{https://arxiv.org/abs/2309.08340}{arXiv:2309.08340}.
+\end{thebibliography}
+\end{document}

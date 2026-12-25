@@ -1,0 +1,161 @@
+{
+  "context": {
+    "accepted": [
+      "board",
+      "finance_v2",
+      "yield_v2"
+    ],
+    "budget": 25,
+    "id": "PV-v2"
+  },
+  "model": {
+    "base_cost": 0,
+    "decisions": [
+      {
+        "cost": 0,
+        "id": "approve",
+        "requires": [
+          [
+            "financial",
+            "approved"
+          ],
+          [
+            "technical",
+            "approved"
+          ]
+        ],
+        "support": [
+          [
+            "board",
+            [
+              "board"
+            ]
+          ]
+        ],
+        "writes": [
+          [
+            "project",
+            "approved"
+          ]
+        ]
+      },
+      {
+        "cost": 5,
+        "id": "finance",
+        "requires": [],
+        "support": [
+          [
+            "finance_v1",
+            [
+              "finance_v1"
+            ]
+          ]
+        ],
+        "writes": [
+          [
+            "financial",
+            "approved"
+          ]
+        ]
+      },
+      {
+        "cost": 6,
+        "id": "finance_recheck",
+        "requires": [],
+        "support": [
+          [
+            "finance_v2",
+            [
+              "finance_v2"
+            ]
+          ]
+        ],
+        "writes": [
+          [
+            "financial",
+            "approved"
+          ]
+        ]
+      },
+      {
+        "cost": 10,
+        "id": "technical",
+        "requires": [],
+        "support": [
+          [
+            "yield_v1",
+            [
+              "yield_v1"
+            ]
+          ]
+        ],
+        "writes": [
+          [
+            "technical",
+            "approved"
+          ]
+        ]
+      },
+      {
+        "cost": 12,
+        "id": "technical_recheck",
+        "requires": [],
+        "support": [
+          [
+            "yield_v2",
+            [
+              "yield_v2"
+            ]
+          ]
+        ],
+        "writes": [
+          [
+            "technical",
+            "approved"
+          ]
+        ]
+      }
+    ],
+    "evidence": [
+      "board",
+      "finance_v1",
+      "finance_v2",
+      "yield_v1",
+      "yield_v2"
+    ],
+    "goal": [
+      [
+        "project",
+        "approved"
+      ]
+    ],
+    "initial": [
+      [
+        "project",
+        "proposed"
+      ]
+    ],
+    "replacements": [
+      [
+        "finance",
+        "finance_recheck"
+      ],
+      [
+        "technical",
+        "technical_recheck"
+      ]
+    ]
+  },
+  "source": [
+    [
+      "technical",
+      "finance",
+      "approve"
+    ],
+    [
+      "finance",
+      "technical",
+      "approve"
+    ]
+  ]
+}
