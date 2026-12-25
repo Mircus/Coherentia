@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="assets/Coherentia.png" width="300" alt="Coherentia — a Renaissance-style mathematical printer’s device">
+  <img src="assets/Coherentia.png" width="600" alt="Coherentia — a Renaissance-style mathematical printer’s device">
 </p>
 
 <h1 align="center">Coherentia</h1>
