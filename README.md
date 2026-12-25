@@ -1,106 +1,75 @@
-# Coherentia v0.2 — independent contextual coherence laboratory
+<p align="center">
+  <img src="assets/Coherentia.png" width="300" alt="Coherentia — a Renaissance-style mathematical printer’s device">
+</p>
 
-**Research preview · 25 December 2026.** The finite checker, both examples and two transport theorems built locally with Lean 4.19.0. See [validation and limits](VALIDATION.md).
+<h1 align="center">Coherentia</h1>
+<p align="center"><strong>Higher coherence for decisions under changing evidence</strong><br>
+Research preview · v0.2 · Python 3.10+ · Lean 4.19.0</p>
 
-## Read the research
+<p align="center">
+  <a href="research/Coherentia_Paper.pdf">Read the short paper</a> ·
+  <a href="notebooks/Coherentia_002.ipynb">Explore the notebook</a> ·
+  <a href="formal/lean/Coherentia/Transport.lean">Inspect the proofs</a>
+</p>
 
-- [The Geometry of Coherence](research/Coherentia_Paper.pdf) — a three-page introduction to the two [transport proofs](formal/lean/Coherentia/Transport.lean).
-- [The Geometry of Decisions](research/geometry_of_decisions_v02.pdf) — the broader research programme on directed histories and contextual certification.
-- [The Whole That Does Not Yet Exist](research/governance/Governance_v3.pdf) — bidirectional governance and [finite experiments](research/governance/anc/verify_governance.py).
+## The square still commutes. Would you sign the release?
 
-## What is checked?
+One team migrates a database and then runs a security review. A second team reverses the order. In this model the steps are independent. Both routes reach the same state at the same cost.
 
-Coherentia asks not only whether two computational histories can be transformed into one another, but whether a particular transformation is justified and admissible under a declared context of evidence and policy. A common endpoint does not suffice. Histories and their witnesses remain data, not merely a proof-irrelevant proposition.
+Then the assessment supporting the migration is withdrawn. The budget falls from $120,000 to $100,000.
 
-## Where Samanvaya fits
+**The order of the steps is still interchangeable. Neither route is admissible.** The old migration has lost its supporting evidence, and each route costs $110,000.
 
-[Samanvaya](https://github.com/Mircus/Samanvaya) evaluates mandates, obligations and proposed actions. Coherentia checks whether two histories or a repair satisfy explicit comparison rules in a stated context. Both can check a budget. Neither a successful comparison nor a repair proposal confers permission to execute.
+Coherentia finds a permitted substitution in this example. A managed migration brings the cost down to $95,000 and has accepted evidence. The checker replays both revised histories, checks that they preserve the original outcomes and verifies that the two steps can still trade places.
 
-For example, a repair can meet the budget and preserve the final facts, while the person proposing it lacks authority to sign. Conversely, two approved edits can conflict when combined. Bidirectional governance is studied here. A future adapter could exchange the authorized policy revision, evidence references and proposed actions with Samanvaya, then return a witness or a diagnostic for a fresh authorization decision. No live adapter is included.
+[Inspect the decision model](examples/enterprise/verification_inputs.json) · [See the repair certificate](examples/enterprise/repair_certificate.json) · [Read the full experiment](examples/enterprise/experiment.json)
 
-## Architecture
+## What makes this higher coherence?
 
-```text
-External decision data / optional HyperCat export
-                   |
-         Coherentia case format (JSON)
-                   |
-       Python audit & bounded search  [untrusted proposal]
-                   |
-    explicit swap / directed repair certificate
-                   |
-      Lean finite checker and proof obligations
-                   |
-   kernel-checked result (only after successful Lean run)
-```
+A state tells us where we are. A history records how we got there. A **witness** explains how one history can be transformed into another. Coherentia keeps all three, so the comparison itself can be inspected, challenged and checked again.
 
-* **HyperCat** assembles and exports hyperdata; no runtime dependency, no installation or extension required.
-* **Hyperden** may store histories, evidence and certificates; it is not required.
-* **Coherentia** defines the decision semantics, contextual admissibility, obstructions and repair. Lean is the intended formal verification authority. Python is a convenience layer for search, audit diagnostics, and serialization, not a substitute for formal verification.
-* **ComputationalPathsLean** is the preferred reuse candidate; the optional probe in `formal/upstream_probe/` is not yet a verified integration. See the compatibility gate and ADR. The finite core is deliberately small and standalone.
+In v0.2 a witness is a sequence of swaps of independent adjacent decisions. A repair has a direction. It replaces decisions in both histories and supplies a witness for the revised pair. This finite calculus is the part of the broader research programme implemented here.
 
-## Quick start (Python 3.10+)
+### When can we reuse a proof?
 
-```sh
-python -m pip install -e '.[dev]'
-python -m pytest -q
-python -m coherentia.experiment --output results/enterprise
-python -m coherentia.pv --output results/pv
-python -m coherentia.verify results/enterprise/verification_inputs.json results/enterprise/repair_certificate.json
-python -m coherentia.verify results/pv/verification_inputs.json results/pv/repair_certificate.json
-```
+The Lean development proves two results for a fixed model and goals. If the new context is valid, keeps all previously accepted evidence and allows at least the old budget, then
 
-`valid` from the Python verifier means replay passed under the finite Python model, not Lean verification. Unknown or exhausted search is not a proof of incoherence. The external JSON runner remains available:
+- [`transport`](formal/lean/Coherentia/Transport.lean) preserves a successful coherence check with the same swap witness.
+- [`repair_transport`](formal/lean/Coherentia/Transport.lean) preserves a successful repair check with the same substitutions and swaps.
+
+Withdrawing evidence breaks a shared assumption of both theorems. Recheck the affected histories. A serialized certificate is bound to its original inputs even when the mathematical witness carries over.
+
+## Replay a certificate
+
+From a terminal with Python 3.10 or later, run the following in a virtual environment.
 
 ```sh
-python -m coherentia.case examples/pv/verification_inputs.json --search-budget 100 --output case_result.json --certificate case_certificate.json
+git clone https://github.com/Mircus/Coherentia.git
+cd Coherentia
+python -m pip install -e .
+python -m coherentia.verify examples/enterprise/verification_inputs.json examples/enterprise/repair_certificate.json
 ```
 
-## Lean verification
-
-Install elan from the official Lean documentation (https://lean-lang.org/install/). The small local Lean project pins Lean **4.19.0**, with no Mathlib or HyperCat dependency. A separate upstream probe follows its own toolchain.
-
-From this repository root:
+Expected output is `valid`. Python replayed the supplied repair against the supplied model and context. To check the concrete obligations in Lean, install [elan](https://lean-lang.org/install/) and run this from the same directory.
 
 ```sh
-cd formal/lean
-lake build
-cd ../..
-python -m coherentia.lean_export results/enterprise/verification_inputs.json results/enterprise/repair_certificate.json
-python -m coherentia.lean_export results/pv/verification_inputs.json results/pv/repair_certificate.json
+python -m coherentia.lean_export examples/enterprise/verification_inputs.json examples/enterprise/repair_certificate.json
 ```
 
-The exporter binds the input model, context and expected source to the JSON certificate, replays it, writes a Lean source file with concrete model/context/history data, and invokes `lake build Coherentia.Core` and `lake env lean`. It prints `lean-checked` only if both subprocesses succeed. Missing Lean, a timeout, rejection or failed compilation exits nonzero. `--emit output.lean` emits source only and is **not** a verification result. IDs and values in this exporter must be printable ASCII; unsupported characters fail closed. The CI workflow includes Python checks and a separate Lean build and replay job; CI has not yet been run.
+Look for `lean-checked`. The exporter generates Lean source and invokes the pinned toolchain. Lean checks the encoded data. The JSON translation, authenticity of evidence and real-world authority to act remain outside the proof. Bounded search can return `UNKNOWN` when it finds no witness.
 
-`formal/lean/Coherentia/Core.lean` defines the finite model, explicit swap calculus, context checker and directed repair checker. `Examples.lean` contains positive and negative closed `by decide` obligations, including explicit witness structures. Rebuild the fixture file with:
+[Reproduce both experiments and run the tests](VALIDATION.md) · [Try the photovoltaic approval case](examples/pv/) · [Read the model](docs/MODEL.md)
 
-```sh
-python -m coherentia.lean_export --examples --emit formal/lean/Coherentia/Examples.lean
-```
+## Research papers
 
-The source has no intentional `sorry` or new axiom declarations. Successful checking would verify the specified concrete Boolean predicates, not arbitrary HoTT, the truth of evidence or the correctness of every Python implementation. The formal checker checks the actual literal data, not the SHA-256 serialization algorithm. File hashes bind the Python certificate inputs but do not authenticate them.
+| Paper | Starting question |
+| --- | --- |
+| [The Geometry of Coherence](research/Coherentia_Paper.pdf) | Under which changes of context does a witness survive? |
+| [The Geometry of Decisions](research/geometry_of_decisions_v02.pdf) | How can we compare directed histories while retaining their evidence? |
+| [The Whole That Does Not Yet Exist](research/governance/Governance_v3.pdf) | How do local decisions shape the whole, and how does the whole constrain its parts? |
 
-## Two worked experiments
+## Coherentia in a project
 
-| Case | Original | Changed context | Repair |
-|---|---|---|---|
-| Enterprise architecture | independent migration and security steps; 110 kUSD | assessment revoked, budget reduced to 100 | authorized managed migration; 95 kUSD |
-| Photovoltaic approval | technical-first and financial-first; 15 kUSD | both evidence revisions invalidate old approvals | authorized rechecks; 18 kUSD, under 25 kUSD |
+Coherentia runs independently. In the proposed **HYRI** platform for project-oriented human–agentic collaboration, Coherentia would check whether a revised plan remains coherent. **Samanvaya** would check who may authorize it. **HyperCat** could supply structured histories. The examples run without these proposed integrations.
 
-All monetary figures are synthetic. The old structural witness persists while its contextual justification fails. Repair is a directed substitution of decisions, not a homotopy that pretends the old and new evidence are identical. The PV rechecks are independent only in this stipulated example. A financial approval that depends on a particular technical estimate must encode that prerequisite explicitly; it cannot commute past the dependent technical step.
-
-See `examples/enterprise/` and `examples/pv/` for actual Python-produced reports, verification inputs, repair certificates and uncompiled Lean sources. The notebook is a convenient local demonstration, not a substitute for CI.
-
-## Repository contents
-
-```text
-src/coherentia/        Python model, audit, bounded witness/repair search, export
-formal/lean/           Lean-native checker and generated proof obligations
-formal/upstream_probe/ ComputationalPathsLean API compatibility experiment
-examples/              Enterprise and PV cases and replay certificates
-notebooks/             Independent Python walkthrough
-research/              Papers, editable sources and finite governance experiments
-.github/workflows/     Python and Lean CI
-```
-
-Read `docs/ADR-002.md`, `docs/MODEL.md` and `VALIDATION.md` before treating any output as formally certified. v0.1 certificates are intentionally not accepted by v0.2. Re-run the original cases to obtain new certificates. The old operadic and simplicial exports remain in the archived v0.1 project; they have not been ported to this independent kernel. The new neutral 2-cell export is not a HyperCat object; an interoperability adapter can be added without contaminating the core.
+[Python implementation](src/coherentia/) · [Lean core](formal/lean/Coherentia/Core.lean) · [Design decisions](docs/ADR-002.md) · [Continuous integration](https://github.com/Mircus/Coherentia/actions)
